@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -65,6 +65,18 @@ const PANELS: InstitutionPanel[] = [
 
 export function WhoWeServeSection() {
   const [activeId, setActiveId] = useState<string>("preschools");
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (isHovered) return;
+    const timer = setInterval(() => {
+      setActiveId((prev) => {
+        const idx = PANELS.findIndex((p) => p.id === prev);
+        return PANELS[(idx + 1) % PANELS.length].id;
+      });
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [isHovered]);
 
   return (
     <section
@@ -126,7 +138,11 @@ export function WhoWeServeSection() {
           </div>
 
           {/* Right Side: Interactive Horizontal Accordion Panels (all 3 fit cleanly inside flex-1) */}
-          <div className="flex-1 min-w-0 flex flex-col lg:flex-row gap-3.5 xl:gap-4 lg:h-[460px] xl:h-[490px]">
+          <div
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            className="flex-1 min-w-0 flex flex-col lg:flex-row gap-3.5 xl:gap-4 lg:h-[460px] xl:h-[490px]"
+          >
             {PANELS.map((panel) => {
               const isExpanded = panel.id === activeId;
               return (

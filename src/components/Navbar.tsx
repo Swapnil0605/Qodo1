@@ -8,6 +8,7 @@ import { Menu, X, Calendar } from "lucide-react";
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
+  { label: "Product", href: "/product" },
   { label: "Services", href: "/services" },
   { label: "Contact Us", href: "/contact" },
 ];
@@ -24,8 +25,8 @@ export function Navbar() {
         setPastHero(true);
         return;
       }
-      const rect = heroEl.getBoundingClientRect();
-      setPastHero(rect.bottom <= 96);
+      // Switch to curved white navbar the moment the user begins scrolling
+      setPastHero(window.scrollY > 12);
     };
 
     updateNavbarState();

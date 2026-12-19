@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Instagram, Linkedin } from "lucide-react";
 import { COMPANY } from "@/data/qodo";
 
 const FOOTER_LINK_CLASS =
@@ -12,14 +12,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand & Parent Company */}
           <div className="lg:col-span-4 space-y-4">
-            <Link
-              href="/"
-              className="inline-flex items-center bg-white rounded-2xl px-4 py-2.5"
-            >
+            <Link href="/" className="inline-flex items-center">
               <img
-                src="/media/images/qodo-logo.png"
+                src="/media/images/logo_footer.png"
                 alt="Qodo Education Management Logo"
-                className="h-14 sm:h-16 w-auto object-contain"
+                className="h-16 sm:h-20 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
@@ -28,6 +25,27 @@ export function Footer() {
             <p className="text-xs text-blue-300 font-medium">
               An education-management platform by {COMPANY.parentCompany}
             </p>
+            {/* Social Links */}
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href="https://www.instagram.com/qirotechinnovation?evlk=amE5M3liejNoYTZm"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Qiro Tech Innovation on Instagram"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#0B6EFD] border border-white/15 hover:border-[#FBBF24] text-slate-200 hover:text-white flex items-center justify-center transition-all"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/qiro-tech-innovation-pvt-ltd/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Qiro Tech Innovation on LinkedIn"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#0B6EFD] border border-white/15 hover:border-[#FBBF24] text-slate-200 hover:text-white flex items-center justify-center transition-all"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -44,6 +62,11 @@ export function Footer() {
               <li>
                 <Link href="/about" className={FOOTER_LINK_CLASS}>
                   About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/product" className={FOOTER_LINK_CLASS}>
+                  Product
                 </Link>
               </li>
               <li>

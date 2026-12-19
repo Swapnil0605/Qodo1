@@ -1,26 +1,51 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import Link from "next/link";
-import { Play, PlayCircle, ArrowRight } from "lucide-react";
+import React, { useRef, useEffect } from "react";
+import { PlayCircle } from "lucide-react";
 
 export function ExplorePlatformSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const savedTimeRef = useRef<number>(0);
 
-  const handleStartPlay = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    vid.play();
-    setIsPlaying(true);
-  };
+  useEffect(() => {
+    const container = containerRef.current;
+    const video = videoRef.current;
+    if (!container || !video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+
+        if (entry.isIntersecting) {
+          if (
+            savedTimeRef.current > 0 &&
+            Math.abs(video.currentTime - savedTimeRef.current) > 0.25
+          ) {
+            video.currentTime = savedTimeRef.current;
+          }
+          video.play().catch(() => {
+            // Ignore autoplay restriction if user agent blocks playback
+          });
+        } else {
+          savedTimeRef.current = video.currentTime;
+          video.pause();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
       id="explore-platform"
       className="relative overflow-hidden bg-white py-12 lg:py-16 border-t border-slate-100"
     >
-      {/* Subtle Ambient Lavender & Warm Glow */}
+      {/* Subtle Ambient Blue & Warm Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -63,8 +88,11 @@ export function ExplorePlatformSection() {
         </div>
 
         {/* Sleek Framed Demo Video Player */}
-        <div className="max-w-5xl mx-auto">
-          <div className="rounded-3xl border border-blue-200/80 bg-slate-950 shadow-[0_24px_64px_rgba(11,110,253,0.14)] overflow-hidden">
+        <div className="max-w-6xl mx-auto">
+          <div
+            ref={containerRef}
+            className="rounded-3xl border border-blue-200/80 bg-white shadow-[0_24px_64px_rgba(11,110,253,0.14)] overflow-hidden"
+          >
             {/* Minimal Window Bar */}
             <div className="px-5 py-3 bg-[#091834] border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -80,52 +108,24 @@ export function ExplorePlatformSection() {
               </span>
             </div>
 
-            {/* Video Canvas */}
-            <div className="relative aspect-video bg-slate-950">
+            {/* Video Canvas (exact 1920x822 natural aspect ratio, zero cropping) */}
+            <div className="relative w-full bg-slate-950">
               <video
                 ref={videoRef}
                 src="/media/videos/qodo-overview.mp4"
-                poster="/media/images/hero-bg.webp"
-                controls={isPlaying}
+                controls
+                muted
+                loop
                 playsInline
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                className="w-full h-full object-cover"
+                preload="auto"
+                onTimeUpdate={() => {
+                  if (videoRef.current) {
+                    savedTimeRef.current = videoRef.current.currentTime;
+                  }
+                }}
+                className="w-full h-auto block"
               />
-
-              {!isPlaying && (
-                <button
-                  type="button"
-                  onClick={handleStartPlay}
-                  aria-label="Play Qodo Platform Demo Video"
-                  className="group absolute inset-0 flex flex-col items-center justify-center bg-slate-950/35 hover:bg-slate-950/25 transition-colors cursor-pointer"
-                >
-                  <span className="w-20 h-20 rounded-full bg-[#0B6EFD] group-hover:bg-[#0856CC] group-hover:scale-110 text-white flex items-center justify-center shadow-[0_14px_36px_rgba(11,110,253,0.45)] transition-all duration-300">
-                    <Play className="w-8 h-8 fill-current ml-1" />
-                  </span>
-                  <span className="mt-4 px-4 py-1.5 rounded-full bg-white/95 text-slate-900 text-xs sm:text-sm font-semibold shadow-sm">
-                    Watch Platform Demo
-                  </span>
-                </button>
-              )}
             </div>
-          </div>
-
-          {/* Clean Bottom CTAs */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-sm font-semibold shadow-[0_10px_24px_rgba(11,110,253,0.22)] transition-all"
-            >
-              <span>Book a Live Demo</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-slate-300 hover:border-[#0B6EFD] text-slate-800 hover:text-[#0B6EFD] text-sm font-semibold transition-colors"
-            >
-              Explore Services
-            </Link>
           </div>
         </div>
       </div>

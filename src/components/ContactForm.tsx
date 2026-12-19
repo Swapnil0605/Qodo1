@@ -31,21 +31,34 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-8 text-center space-y-4">
+      <div className="rounded-3xl border border-emerald-200 bg-emerald-50/70 p-8 sm:p-12 text-center space-y-4">
         <div className="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-6 h-6" />
         </div>
-        <h3 className="text-xl font-bold text-slate-900">Enquiry Received</h3>
-        <p className="text-sm text-slate-600 max-w-md mx-auto">
-          Thank you, <span className="font-semibold text-slate-900">{formData.fullName}</span>. Our Qodo team will respond within 24 hours.
+        <h3 className="text-2xl font-bold text-[#0F172A]">Enquiry Received</h3>
+        <p className="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
+          Thank you, <span className="font-semibold text-[#0F172A]">{formData.fullName}</span>. Our Qodo team will respond within 24 hours regarding{" "}
+          <span className="font-semibold text-[#0F172A]">{formData.institutionType}</span>.
         </p>
-        <button
-          type="button"
-          onClick={() => setSubmitted(false)}
-          className="px-5 py-2.5 rounded-full bg-[#0B6EFD] text-white text-sm font-semibold cursor-pointer"
-        >
-          Send Another Message
-        </button>
+        <div className="pt-2">
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitted(false);
+              setFormData({
+                fullName: "",
+                email: "",
+                phone: "",
+                institutionName: "",
+                institutionType: INSTITUTION_TYPES[1],
+                message: "",
+              });
+            }}
+            className="px-6 py-2.5 rounded-full bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-sm font-semibold transition-colors cursor-pointer"
+          >
+            Send Another Enquiry
+          </button>
+        </div>
       </div>
     );
   }
@@ -56,76 +69,143 @@ export function ContactForm() {
         e.preventDefault();
         setSubmitted(true);
       }}
-      className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5"
+      className="rounded-3xl border border-[#D6E6FF] bg-white p-6 sm:p-9 shadow-[0_18px_48px_rgba(11,110,253,0.08)] space-y-5"
     >
-      <h2 className="text-2xl font-bold text-[#0F172A]">Send an Enquiry</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input
-          type="text"
-          required
-          placeholder="Full Name *"
-          value={formData.fullName}
-          onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-          className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0B6EFD]"
-        />
-        <input
-          type="email"
-          required
-          placeholder="Email Address *"
-          value={formData.email}
-          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0B6EFD]"
-        />
+      <div className="space-y-1 pb-2 border-b border-slate-100">
+        <h2 className="text-2xl font-bold text-[#0F172A]">Send an Enquiry</h2>
+        <p className="text-sm text-slate-500">
+          Fill in your details and our team will schedule a quick demo.
+        </p>
       </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input
-          type="tel"
-          placeholder="Phone Number (Optional)"
-          value={formData.phone}
-          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-          className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0B6EFD]"
-        />
-        <input
-          type="text"
-          placeholder="Institution Name"
-          value={formData.institutionName}
-          onChange={(e) =>
-            setFormData({ ...formData, institutionName: e.target.value })
-          }
-          className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0B6EFD]"
-        />
-      </div>
-      <div className="grid grid-cols-2 gap-2.5">
-        {INSTITUTION_TYPES.map((type) => (
-          <button
-            key={type}
-            type="button"
-            onClick={() => setFormData({ ...formData, institutionType: type })}
-            className={`px-3 py-2 rounded-lg border text-xs font-semibold text-left cursor-pointer ${
-              formData.institutionType === type
-                ? "bg-[#EBF3FF] border-[#0B6EFD] text-[#0B6EFD]"
-                : "border-slate-200 text-slate-600"
-            }`}
+        <div className="space-y-1.5">
+          <label
+            htmlFor="fullName"
+            className="block text-xs font-semibold text-slate-700"
           >
-            {type}
-          </button>
-        ))}
+            Full Name *
+          </label>
+          <input
+            id="fullName"
+            type="text"
+            required
+            placeholder="Your full name"
+            value={formData.fullName}
+            onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#0B6EFD] focus:ring-2 focus:ring-blue-500/15"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <label
+            htmlFor="email"
+            className="block text-xs font-semibold text-slate-700"
+          >
+            Email Address *
+          </label>
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="you@institution.edu"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#0B6EFD] focus:ring-2 focus:ring-blue-500/15"
+          />
+        </div>
       </div>
-      <textarea
-        rows={4}
-        required
-        placeholder="Tell us about your campus requirements *"
-        value={formData.message}
-        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-        className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0B6EFD] resize-none"
-      />
-      <button
-        type="submit"
-        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-sm font-semibold cursor-pointer"
-      >
-        <span>Send Enquiry</span>
-        <Send className="w-4 h-4" />
-      </button>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="space-y-1.5">
+          <label
+            htmlFor="phone"
+            className="block text-xs font-semibold text-slate-700"
+          >
+            Phone Number (Optional)
+          </label>
+          <input
+            id="phone"
+            type="tel"
+            placeholder="+91 98XXXXXXXX"
+            value={formData.phone}
+            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#0B6EFD] focus:ring-2 focus:ring-blue-500/15"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <label
+            htmlFor="institutionName"
+            className="block text-xs font-semibold text-slate-700"
+          >
+            Institution Name
+          </label>
+          <input
+            id="institutionName"
+            type="text"
+            placeholder="Preschool, School, or College name"
+            value={formData.institutionName}
+            onChange={(e) =>
+              setFormData({ ...formData, institutionName: e.target.value })
+            }
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#0B6EFD] focus:ring-2 focus:ring-blue-500/15"
+          />
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <span className="block text-xs font-semibold text-slate-700">
+          Institution Type *
+        </span>
+        <div className="grid grid-cols-2 gap-2.5">
+          {INSTITUTION_TYPES.map((type) => {
+            const active = formData.institutionType === type;
+            return (
+              <button
+                key={type}
+                type="button"
+                onClick={() => setFormData({ ...formData, institutionType: type })}
+                className={`px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold text-left transition-all cursor-pointer ${
+                  active
+                    ? "bg-[#EBF3FF] border-[#0B6EFD] text-[#0B6EFD]"
+                    : "border-slate-200 text-slate-600 hover:border-blue-200"
+                }`}
+              >
+                {type}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <label
+          htmlFor="message"
+          className="block text-xs font-semibold text-slate-700"
+        >
+          Message *
+        </label>
+        <textarea
+          id="message"
+          rows={4}
+          required
+          placeholder="Tell us about your campus and what you'd like to manage..."
+          value={formData.message}
+          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#0B6EFD] focus:ring-2 focus:ring-blue-500/15 resize-none"
+        />
+      </div>
+
+      <div className="pt-1">
+        <button
+          type="submit"
+          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-sm font-semibold shadow-[0_10px_24px_rgba(11,110,253,0.22)] transition-all cursor-pointer"
+        >
+          <span>Send Enquiry</span>
+          <Send className="w-4 h-4" />
+        </button>
+      </div>
     </form>
   );
 }

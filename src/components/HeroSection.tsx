@@ -1,7 +1,40 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { GraduationCap, ArrowRight } from "lucide-react";
 
+const HERO_SLIDES = [
+  {
+    src: "/media/images/hero_image.png",
+    alt: "Qodo Dashboard & Parent App Overview",
+  },
+  {
+    src: "/media/images/hero2%20(3).png",
+    alt: "Qodo Staff Directory & Role Onboarding",
+  },
+  {
+    src: "/media/images/hero3%20(2).png",
+    alt: "Qodo Admin Dashboard & Fee Analytics",
+  },
+  {
+    src: "/media/images/hero4%20(3).png",
+    alt: "Qodo Solution Configuration & Access Controls",
+  },
+];
+
 export function HeroSection() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (isHovered) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isHovered]);
+
   return (
     <section
       id="hero-section"
@@ -46,12 +79,12 @@ export function HeroSection() {
             </linearGradient>
           </defs>
 
-          {/* Back ultra-soft lavender wave */}
+          {/* Back ultra-soft wave */}
           <path
             d="M0,115 C190,60 360,185 620,170 C890,155 1120,85 1440,125 L1440,260 L0,260 Z"
             fill="url(#qodoLavenderWaveSoft)"
           />
-          {/* Front subtle faded lavender wave */}
+          {/* Front subtle faded wave */}
           <path
             d="M0,165 C210,115 390,210 690,205 C980,200 1210,145 1440,180 L1440,260 L0,260 Z"
             fill="url(#qodoLavenderWave)"
@@ -144,9 +177,13 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Decorative Sun + Light Lavender Abstract Shape + Product Mockup */}
-          <div className="lg:col-span-6 relative flex items-center justify-center">
-            <div className="relative w-full max-w-[680px] mx-auto pt-8 sm:pt-12">
+          {/* RIGHT COLUMN: Decorative Sun + Blue Arch + 4-Slide Dots-Only Mockup Slider */}
+          <div className="lg:col-span-6 relative flex flex-col items-center justify-center">
+            <div
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              className="relative w-full max-w-[680px] mx-auto pt-8 sm:pt-12"
+            >
               {/* 3. Large light blue curved arch clipped cleanly at the laptop/mobile baseline */}
               <div
                 aria-hidden="true"
@@ -181,12 +218,52 @@ export function HeroSection() {
                 }}
               />
 
-              {/* Laptop + Mobile Mockup Image */}
-              <img
-                src="/media/images/hero_image.png"
-                alt="Qodo Education Management Dashboard on Laptop and Mobile"
-                className="relative z-10 w-full h-auto object-contain select-none"
-              />
+              {/* Slider Stage (smooth crossfade across all 4 mockups) */}
+              <div className="relative z-10 w-full">
+                {HERO_SLIDES.map((slide, idx) => {
+                  const isActive = idx === activeSlide;
+                  return (
+                    <img
+                      key={slide.src}
+                      src={slide.src}
+                      alt={slide.alt}
+                      className={`${
+                        idx === 0 ? "relative" : "absolute inset-0"
+                      } w-full h-full object-contain select-none transition-all duration-500 ease-out ${
+                        isActive
+                          ? "opacity-100 scale-100"
+                          : "opacity-0 scale-[0.985] pointer-events-none"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Dots-Only Slider Indicators (no arrows) */}
+            <div
+              className="relative z-20 flex items-center justify-center gap-2.5 mt-5"
+              role="tablist"
+              aria-label="Hero product preview slides"
+            >
+              {HERO_SLIDES.map((slide, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Show slide ${idx + 1}: ${slide.alt}`}
+                    onClick={() => setActiveSlide(idx)}
+                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? "w-7 bg-[#0B6EFD]"
+                        : "w-2.5 bg-blue-200 hover:bg-blue-300"
+                    }`}
+                  />
+                );
+              })}
             </div>
           </div>
         </div>
