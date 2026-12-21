@@ -66,9 +66,9 @@ export function Navbar() {
           />
         </Link>
 
-        {/* Center Navigation: Home, About Us, Services, Contact Us */}
+        {/* Center Navigation: Home, About Us, Product, Services, Contact Us */}
         <nav
-          className="hidden md:flex items-center gap-8 lg:gap-10"
+          className="hidden md:flex items-center gap-7 lg:gap-9"
           aria-label="Primary Navigation"
         >
           {NAV_LINKS.map((item) => {
