@@ -10,14 +10,31 @@ export interface ServiceGridItem {
   description: string;
 }
 
+export interface ServiceChallengeItem {
+  title: string;
+  description: string;
+  image: string;
+}
+
+export interface ServiceCoreFeatureItem {
+  title: string;
+  subLabel: string;
+  description: string;
+  tags: string[];
+}
+
 export interface ServicePageContent {
   slug: ServiceSlug;
   navLabel: string;
   shortTitle: string;
+  heroBadge: string;
   metaTitle: string;
   metaDescription: string;
   heroTitleLine1: string;
   heroTitleHighlight: string;
+  heroDescription: string;
+  heroProductImage: string;
+  heroProductAlt: string;
   heroImage: string;
   heroImageAlt: string;
   heroShowcaseImage: string;
@@ -27,10 +44,11 @@ export interface ServicePageContent {
   quickSpecs: { label: string; value: string }[];
   featuresHeading: string;
   featuresIntro: string;
-  features: ServiceGridItem[];
-  problemHeadingLines: string[];
+  features: ServiceCoreFeatureItem[];
+  challengeHeadingTop: string;
+  challengeHeadingAccent: string;
   problemIntro: string;
-  problems: ServiceGridItem[];
+  problems: ServiceChallengeItem[];
   solutionHeadingLines: string[];
   solutionIntro: string;
   solutions: ServiceGridItem[];
@@ -44,11 +62,16 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     slug: "preschool",
     navLabel: "Preschool & Daycare",
     shortTitle: "Preschool & Daycare",
+    heroBadge: "Preschool & Daycare Service",
     metaTitle: "Preschool & Daycare Management | Qodo",
     metaDescription:
       "Smart cloud preschool and daycare management software by Qodo for admissions, attendance, fees, daily routines and parent engagement.",
     heroTitleLine1: "Smart Preschool Management.",
     heroTitleHighlight: "Simple & Connected.",
+    heroDescription:
+      "Run Playgroup, Nursery, LKG, UKG and Daycare operations from one cloud platform, available ready made or customised to your center.",
+    heroProductImage: "/media/images/hero2%20(3).png",
+    heroProductAlt: "Qodo Preschool Management Software Portal",
     heroImage: "/media/images/preschool-student.jpg",
     heroImageAlt: "Preschool child learning in classroom",
     heroShowcaseImage: "/media/images/preschool_classes.png",
@@ -85,52 +108,81 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     features: [
       {
         title: "Admissions & Child Records",
+        subLabel: "ENROLLMENT & DIRECTORY",
         description:
           "Manage enquiries, paperless enrollment, Playgroup to UKG batch allocation and searchable child profiles from one dashboard.",
+        tags: [
+          "Digital Enquiries",
+          "Paperless Admissions",
+          "Playgroup to UKG Batches",
+          "Searchable Child Profiles",
+        ],
       },
       {
         title: "Daily Attendance & Check Ins",
+        subLabel: "CLASSROOM LOGS & PRESENCE",
         description:
           "Mark student and staff attendance quickly with daily arrival logs and instant attendance alerts for parents.",
+        tags: [
+          "Instant Attendance",
+          "Arrival & Pickup Logs",
+          "Staff Tracking",
+          "Parent Alerts",
+        ],
       },
       {
         title: "Fee Schedules & Receipts",
+        subLabel: "BILLING & REMINDERS",
         description:
           "Automate monthly or term fee cycles, payment reminders, expected versus collected tracking and digital receipts.",
+        tags: [
+          "Monthly & Term Cycles",
+          "Due Reminders",
+          "Digital Fee Receipts",
+          "Collection Summary",
+        ],
       },
       {
         title: "Parent & Teacher Diary App",
+        subLabel: "DAILY CARE & COMMUNICATION",
         description:
           "Share meal, nap, behaviour, health notes and classroom announcements seamlessly on dedicated mobile portals.",
+        tags: [
+          "Meal & Nap Notes",
+          "Health Observations",
+          "Behaviour Updates",
+          "Mobile Parent Feed",
+        ],
       },
     ],
-    problemHeadingLines: [
-      "Too much paperwork.",
-      "Too many manual updates.",
-      "Too little clarity.",
-    ],
+    challengeHeadingTop: "Challenges Faced in",
+    challengeHeadingAccent: "Preschool Operations",
     problemIntro:
-      "Running a preschool or daycare demands constant coordination between classrooms and families. Manual workflows slow staff down and leave parents waiting for updates.",
+      "Running a preschool or daycare demands constant coordination between classrooms and families. Manual paper registers, scattered chat groups and paper pickup slips slow staff down and leave parents waiting for updates.",
     problems: [
       {
         title: "Manual Paper Administration",
         description:
           "Paper enquiry books, attendance registers and manual receipt pads consume hours of coordinator time every week.",
+        image: "/media/images/Manual%20Paper%20Administration.png",
       },
       {
         title: "Disconnected Parent Updates",
         description:
           "Scattered chat groups cause parents to miss important notices, activity notes and fee due reminders.",
+        image: "/media/images/Disconnected%20Parent%20Updates.png",
       },
       {
         title: "Limited Center Visibility",
         description:
           "Without live dashboards, directors struggle to track admissions conversion, daily attendance and fee dues.",
+        image: "/media/images/Limited%20Center%20Visibility.png",
       },
       {
         title: "Child Handoff & Care Gaps",
         description:
           "Relying on paper slips for health notes, allergies and pickup authorization increases daily coordination errors.",
+        image: "/media/images/Child%20Handoff%20%26%20Care%20Gaps.png",
       },
     ],
     solutionHeadingLines: [
@@ -171,11 +223,16 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     slug: "school",
     navLabel: "School Management",
     shortTitle: "School Management",
+    heroBadge: "School Management Service",
     metaTitle: "School Management Service | Qodo",
     metaDescription:
       "K12 school management platform by Qodo unifying grade allocation, attendance, homework, PTM scheduling, fee collection and digital certificates.",
     heroTitleLine1: "Unified School Management.",
     heroTitleHighlight: "Structured & Reliable.",
+    heroDescription:
+      "Unify admissions, grade sections, live attendance, homework, fees and digital certificates across primary and secondary wings.",
+    heroProductImage: "/media/images/hero_image.png",
+    heroProductAlt: "Qodo K12 School Management Software Portal",
     heroImage: "/media/images/school-student.webp",
     heroImageAlt: "K12 school student studying in classroom",
     heroShowcaseImage: "/media/images/school_classes.png",
@@ -212,52 +269,81 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     features: [
       {
         title: "Grade & Section Allocation",
+        subLabel: "ACADEMIC STRUCTURE",
         description:
           "Structure classes, divisions, subjects and class teacher mappings cleanly across primary and secondary wings.",
+        tags: [
+          "Primary to Senior K12",
+          "Division Mapping",
+          "Class Teacher Setup",
+          "Subject Rosters",
+        ],
       },
       {
         title: "Attendance & Homework Sync",
+        subLabel: "DAILY ACADEMIC WORKFLOWS",
         description:
           "Mark daily student and faculty attendance in seconds while publishing subject homework straight to parent apps.",
+        tags: [
+          "Student & Staff Attendance",
+          "Daily Homework",
+          "Class Timetables",
+          "Instant Parent Sync",
+        ],
       },
       {
         title: "PTM Scheduling & Circulars",
+        subLabel: "CAMPUS COMMUNICATION",
         description:
           "Coordinate Parent Teacher Meeting slots, exam circulars and important campus announcements from one hub.",
+        tags: [
+          "PTM Slot Booking",
+          "Exam Circulars",
+          "Targeted Notices",
+          "Parent App Alerts",
+        ],
       },
       {
         title: "Fees & Digital Certificates",
+        subLabel: "FINANCE & OFFICIAL DOCUMENTS",
         description:
           "Track term fee dues with instant receipts and generate official bonafide or leaving certificates without office queues.",
+        tags: [
+          "Term Fee Slabs",
+          "Automated Dues",
+          "Bonafide Certificates",
+          "Leaving Certificates",
+        ],
       },
     ],
-    problemHeadingLines: [
-      "Fragmented registers.",
-      "Delayed fee follow ups.",
-      "Overloaded school offices.",
-    ],
+    challengeHeadingTop: "Challenges Across",
+    challengeHeadingAccent: "K12 School Campuses",
     problemIntro:
-      "As K12 enrollment grows across grades and sections, disconnected office files create heavy workloads during admissions, fee cycles and report periods.",
+      "As K12 enrollment grows across grades and sections, disconnected spreadsheets, printed homework diaries and manual fee reconciliation create heavy office workloads during admissions and term cycles.",
     problems: [
       {
         title: "Scattered Section Spreadsheets",
         description:
           "Keeping student lists, teacher timetables and class transfers updated across separate files invites errors.",
+        image: "/media/images/Scattered%20Section%20Spreadsheets.png",
       },
       {
         title: "Slow Homework & PTM Coordination",
         description:
           "Printed diaries and informal messaging make it hard for schools to track what families actually received.",
+        image: "/media/images/Slow%20Homework%20%26%20PTM%20Coordination.png",
       },
       {
         title: "Manual Fee & Due Reconciliation",
         description:
           "Chasing overdue term fees, issuing duplicate receipts and summarizing collections delays monthly audits.",
+        image: "/media/images/Manual%20Fee%20%26%20Due%20Reconciliation.png",
       },
       {
         title: "Paper Certificate Bottlenecks",
         description:
           "Preparing bonafide letters and transfer certificates manually forces families to wait days for signatures.",
+        image: "/media/images/Paper%20Certificate%20Bottlenecks.png",
       },
     ],
     solutionHeadingLines: [
@@ -298,11 +384,16 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     slug: "college",
     navLabel: "College Management",
     shortTitle: "College Management",
+    heroBadge: "College Management Service",
     metaTitle: "College Management Service | Qodo",
     metaDescription:
       "Higher education management software by Qodo for departments, degree programmes, faculty schedules, course wise fees and centralized student records.",
     heroTitleLine1: "Campus Management for",
     heroTitleHighlight: "Colleges & Institutes.",
+    heroDescription:
+      "Centralize academic departments, degree batches, faculty portals, course wise fee slabs and student records in one cloud system.",
+    heroProductImage: "/media/images/hero4%20(3).png",
+    heroProductAlt: "Qodo College Management Software Portal",
     heroImage: "/media/images/college-student.png",
     heroImageAlt: "College students collaborating on campus",
     heroShowcaseImage: "/media/images/college_classes.png",
@@ -339,52 +430,81 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     features: [
       {
         title: "Department & Degree Setup",
+        subLabel: "HIGHER EDUCATION STRUCTURE",
         description:
           "Configure streams, semester cohorts, subject allocations and multi campus academic structures in minutes.",
+        tags: [
+          "UG & PG Streams",
+          "Semester Cohorts",
+          "B.Tech & MBA Batches",
+          "Multi Branch Control",
+        ],
       },
       {
         title: "Faculty & Role Access Control",
+        subLabel: "GOVERNANCE & PORTALS",
         description:
           "Grant scoped portal logins for principals, HODs, lecturers, finance officers and students.",
+        tags: [
+          "Principal & HOD Views",
+          "Faculty Logins",
+          "Department Permissions",
+          "Timetable Coordination",
+        ],
       },
       {
         title: "Course Wise Fee Analytics",
+        subLabel: "PROGRAMME FINANCE",
         description:
           "Manage distinct programme fee structures, due tracking, digital receipts and department revenue reports.",
+        tags: [
+          "Stream Fee Slabs",
+          "Expected vs Collected",
+          "Pending Due Tracking",
+          "Digital Receipts",
+        ],
       },
       {
         title: "Centralized Student Lifecycle",
+        subLabel: "INSTITUTIONAL RECORDS",
         description:
           "Keep enquiry records, semester attendance, academic notices and bonafide or leaving certificates in one place.",
+        tags: [
+          "Admission History",
+          "Semester Attendance",
+          "Academic Notices",
+          "Digital Certificates",
+        ],
       },
     ],
-    problemHeadingLines: [
-      "Siloed departments.",
-      "Complex fee structures.",
-      "Slow student reporting.",
-    ],
+    challengeHeadingTop: "Challenges in",
+    challengeHeadingAccent: "College Administration",
     problemIntro:
-      "When admissions, department heads and accounts teams rely on separate tools, consolidating accurate student counts and fee standings takes days.",
+      "When admissions offices, academic departments and finance teams rely on separate tools, consolidating stream wise attendance, varying semester fee slabs and leadership reports takes days.",
     problems: [
       {
         title: "Disconnected Stream Records",
         description:
           "Each department maintaining its own attendance sheets and student lists creates duplicate and conflicting records.",
+        image: "/media/images/Disconnected%20Stream%20Records.png",
       },
       {
         title: "Complex Course Fee Slabs",
         description:
           "Varying semester fees across B.Tech, B.Sc, B.Com and MBA batches are error prone to track manually.",
+        image: "/media/images/Complex%20Course%20Fee%20Slabs.png",
       },
       {
         title: "Access & Governance Risks",
         description:
           "Sharing master spreadsheets across offices makes it difficult to enforce department level permissions.",
+        image: "/media/images/Access%20%26%20Governance%20Risks.png",
       },
       {
         title: "Delayed Leadership Metrics",
         description:
           "Management teams lack live visibility into admissions funnels, semester attendance and pending fees.",
+        image: "/media/images/Delayed%20Leadership%20Metrics.png",
       },
     ],
     solutionHeadingLines: [

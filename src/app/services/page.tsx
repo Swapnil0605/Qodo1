@@ -28,7 +28,6 @@ interface ManagementService {
   number: string;
   title: string;
   tagline: string;
-  description: string;
   image: string;
   imageAlt: string;
   objectPosition: string;
@@ -46,8 +45,6 @@ const MANAGEMENT_SERVICES: ManagementService[] = [
     number: "01",
     title: "Preschool / Daycare Management",
     tagline: "Playgroup, Nursery, LKG, UKG & Daycare",
-    description:
-      "Manage early childhood batches, daily routines, child behaviour notes, automated fee schedules and instant parent updates from one simple platform.",
     image: "/media/images/preschool-student.jpg",
     imageAlt: "Preschool and daycare management with Qodo",
     objectPosition: "object-[50%_38%]",
@@ -71,8 +68,6 @@ const MANAGEMENT_SERVICES: ManagementService[] = [
     number: "02",
     title: "School Management",
     tagline: "Primary, Middle & Senior Secondary (K12)",
-    description:
-      "Unify grade and section allocation, live student and staff attendance, daily homework, PTM scheduling, fee collection and digital certificates.",
     image: "/media/images/school-student.webp",
     imageAlt: "K12 school management with Qodo",
     objectPosition: "object-[50%_20%]",
@@ -96,8 +91,6 @@ const MANAGEMENT_SERVICES: ManagementService[] = [
     number: "03",
     title: "College Management",
     tagline: "Undergraduate, Postgraduate & Professional Institutes",
-    description:
-      "Centralize academic departments, degree programmes, faculty timetables, searchable student records and course wise fee analytics.",
     image: "/media/images/college-student.png",
     imageAlt: "College management with Qodo",
     objectPosition: "object-[50%_30%]",
@@ -264,25 +257,18 @@ export default function ServicesPage() {
                   }`}
                 >
                   <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
                       <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF3FF] text-[#0B6EFD] text-xs font-bold">
                         <Icon className="w-3.5 h-3.5" />
                         <span>
                           {srv.number} • {srv.tagline}
                         </span>
                       </span>
-                      <span className="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
-                        Ready Made + Customised
-                      </span>
                     </div>
 
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
                       {srv.title}
                     </h2>
-
-                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                      {srv.description}
-                    </p>
 
                     {/* Ready Made vs Customised Box */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">

@@ -46,6 +46,7 @@ export function GsapSectionTextAnimator({
           if (el.closest("#mission-vision") && el.tagName !== "H2") return false;
           if (el.closest("#faq .lg\\:col-span-7")) return false;
           if (el.closest(".orbit-stage")) return false;
+          if (el.closest("[data-gsap-skip]")) return false;
           if (el.closest("button")) return false;
 
           return true;

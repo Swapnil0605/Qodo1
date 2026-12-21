@@ -168,7 +168,8 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-dash-flow,
   .animate-hex-float,
-  .animate-marquee {
+  .animate-marquee,
+  .animate-challenges-marquee {
     animation: none;
   }
 }
@@ -188,5 +189,14 @@
 }
 
 .marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-challenges-marquee {
+  animation: qodoMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.challenges-marquee-wrapper:hover .animate-challenges-marquee {
   animation-play-state: paused;
 }

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Calendar, ChevronDown } from "lucide-react";
+import { Menu, X, Calendar, ChevronDown, ArrowRight } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -167,33 +167,52 @@ export function Navbar() {
 
                   {/* Services Dropdown Panel */}
                   {servicesOpen && (
-                    <div className="absolute left-0 top-full pt-2 w-60 z-50">
-                      <div className="rounded-2xl bg-white border border-slate-200/90 shadow-[0_18px_44px_rgba(15,23,42,0.12)] py-2 px-2 space-y-0.5">
-                        {SERVICE_DROPDOWN_ITEMS.map((sub) => {
-                          const subActive = pathname === sub.href;
-                          return (
-                            <Link
-                              key={sub.href}
-                              href={sub.href}
-                              onClick={() => setServicesOpen(false)}
-                              className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                                subActive
-                                  ? "bg-[#EBF3FF] text-[#0B6EFD]"
-                                  : "text-slate-800 hover:bg-[#F5F9FF] hover:text-[#0B6EFD]"
-                              }`}
-                            >
-                              {sub.label}
-                            </Link>
-                          );
-                        })}
-                        <div className="my-1 border-t border-slate-100" />
-                        <Link
-                          href="/services"
-                          onClick={() => setServicesOpen(false)}
-                          className="block px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-[#F5F9FF] hover:text-[#0B6EFD] transition-colors"
-                        >
-                          All Services Overview
-                        </Link>
+                    <div className="absolute left-0 top-full pt-3 w-[290px] z-50">
+                      <div className="rounded-2xl bg-white border border-slate-200/85 shadow-[0_24px_60px_rgba(15,23,42,0.12)] px-7 py-6">
+                        <div className="pb-4">
+                          <span className="block text-sm font-extrabold uppercase tracking-[0.14em] text-[#0F172A]">
+                            Services
+                          </span>
+                        </div>
+
+                        <div className="space-y-3.5">
+                          {SERVICE_DROPDOWN_ITEMS.map((sub) => {
+                            const subActive = pathname === sub.href;
+                            return (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                onClick={() => setServicesOpen(false)}
+                                className={`group flex items-center justify-between gap-4 py-1 text-[15px] transition-colors ${
+                                  subActive
+                                    ? "text-[#0B6EFD] font-semibold"
+                                    : "text-slate-800 font-normal hover:text-[#0B6EFD]"
+                                }`}
+                              >
+                                <span>{sub.label}</span>
+                                <ArrowRight
+                                  className={`w-4 h-4 shrink-0 transition-all duration-200 group-hover:translate-x-1 ${
+                                    subActive
+                                      ? "text-[#0B6EFD]"
+                                      : "text-slate-400 group-hover:text-[#0B6EFD]"
+                                  }`}
+                                />
+                              </Link>
+                            );
+                          })}
+                          <Link
+                            href="/services"
+                            onClick={() => setServicesOpen(false)}
+                            className={`group flex items-center justify-between gap-4 pt-2.5 border-t border-slate-100 text-[14px] transition-colors ${
+                              pathname === "/services"
+                                ? "text-[#0B6EFD] font-semibold"
+                                : "text-slate-500 font-normal hover:text-[#0B6EFD]"
+                            }`}
+                          >
+                            <span>All Services</span>
+                            <ArrowRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[#0B6EFD] group-hover:translate-x-1 transition-all duration-200" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   )}
@@ -284,20 +303,24 @@ export function Navbar() {
                   </div>
 
                   {mobileServicesOpen && (
-                    <div className="pl-4 space-y-1 border-l-2 border-blue-100 ml-3">
+                    <div className="pl-4 pr-2 py-2 space-y-2.5 border-l-2 border-blue-100 ml-3">
+                      <span className="block text-xs font-extrabold uppercase tracking-[0.14em] text-[#0F172A]">
+                        Services
+                      </span>
                       {SERVICE_DROPDOWN_ITEMS.map((sub) => {
                         const subActive = pathname === sub.href;
                         return (
                           <Link
                             key={sub.href}
                             href={sub.href}
-                            className={`block px-3 py-2 rounded-lg text-sm font-medium ${
+                            className={`flex items-center justify-between py-1.5 text-sm ${
                               subActive
-                                ? "bg-[#EBF3FF] text-[#0B6EFD] font-semibold"
-                                : "text-slate-700 hover:bg-slate-50"
+                                ? "text-[#0B6EFD] font-semibold"
+                                : "text-slate-700 hover:text-[#0B6EFD]"
                             }`}
                           >
-                            {sub.label}
+                            <span>{sub.label}</span>
+                            <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
                           </Link>
                         );
                       })}
