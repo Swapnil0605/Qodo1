@@ -10,7 +10,7 @@ export default function NotFound() {
         This page could not be found
       </h1>
       <p className="text-sm text-slate-600 max-w-md">
-        Return to Qodo&apos;s homepage to explore our education management software for preschools, schools, and colleges.
+        Return to Qodo&apos;s homepage to explore our education management software for preschools, schools and colleges.
       </p>
       <Link
         href="/"

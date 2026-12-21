@@ -2,90 +2,59 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Building2,
-  Target,
-  Compass,
   Layers,
-  Users,
-  BookOpen,
-  MessageSquareHeart,
   SlidersHorizontal,
-  Sparkles,
-  CheckCircle2,
+  Workflow,
+  Headphones,
   ArrowRight,
 } from "lucide-react";
 import { COMPANY } from "@/data/qodo";
+import { MissionVisionSection } from "@/components/MissionVisionSection";
+import { CapabilitiesOrbitalSection } from "@/components/CapabilitiesOrbitalSection";
+import { VideoCtaBanner } from "@/components/VideoCtaBanner";
+import { GsapSectionTextAnimator } from "@/components/GsapSectionTextAnimator";
 
 export const metadata: Metadata = {
   title: `About Us | ${COMPANY.brandName}`,
   description:
-    "Learn about Qodo by Qiro Tech Innovation Pvt. Ltd.—making education management simpler and smarter for preschools, K-12 schools, and colleges.",
+    "Learn about Qodo by Qiro Tech Innovation Pvt. Ltd., making education management simpler and smarter for preschools, K12 schools and colleges.",
 };
-
-const CAPABILITIES = [
-  {
-    title: "Education Management",
-    description:
-      "Run daily campus operations for preschools, K–12 schools, and colleges from one connected cloud dashboard.",
-    icon: Layers,
-  },
-  {
-    title: "Student Information Management",
-    description:
-      "Keep enquiries, digital admissions, class allocations, and searchable student profiles organized in one place.",
-    icon: Users,
-  },
-  {
-    title: "Academic Administration",
-    description:
-      "Manage classes, departments, timetables, daily homework, live attendance, and PTM schedules smoothly.",
-    icon: BookOpen,
-  },
-  {
-    title: "Communication & Collaboration",
-    description:
-      "Share announcements, daily observations, health notes, and homework updates across admins, teachers, and parents.",
-    icon: MessageSquareHeart,
-  },
-  {
-    title: "Customised Solutions",
-    description:
-      "Configure fee slabs, role-based permissions, and digital certificate formats to match how your campus works.",
-    icon: SlidersHorizontal,
-  },
-  {
-    title: "Digital Transformation",
-    description:
-      "Replace paper registers and scattered spreadsheets with guided data migration and instant digital receipts.",
-    icon: Sparkles,
-  },
-];
 
 const DIFFERENTIATORS = [
   {
+    number: "01",
     title: "Flexible Setup",
     description:
-      "Adapts cleanly whether you run a preschool, a K–12 school, a college, or multiple campus branches.",
+      "Adapts cleanly whether you run a preschool, a K12 school, a college or multiple campus branches.",
+    icon: Layers,
   },
   {
-    title: "Institution-Specific Customisation",
+    number: "02",
+    title: "Customised Configuration",
     description:
-      "We configure your batches, courses, fee structures, and staff permissions before your team goes live.",
+      "We configure your batches, courses, fee structures and staff permissions before your team goes live.",
+    icon: SlidersHorizontal,
   },
   {
-    title: "Practical Daily Workflows",
+    number: "03",
+    title: "Practical Workflows",
     description:
-      "Built around real daily tasks—attendance, fee collection, student notes, and certificates—so staff adopt it quickly.",
+      "Built around real daily tasks including attendance, fee receipts, student notes and certificates so staff adopt it quickly.",
+    icon: Workflow,
   },
   {
-    title: "Dedicated Onboarding & Support",
+    number: "04",
+    title: "Dedicated Support",
     description:
-      "Guided roster migration, hands-on staff training, and responsive support from our team in Pune.",
+      "Guided roster migration, hands on staff training and responsive support from our team in Pune.",
+    icon: Headphones,
   },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="bg-white text-slate-900">
+    <GsapSectionTextAnimator>
+      <div className="bg-white text-slate-900">
       {/* 1. ABOUT HERO SECTION */}
       <section className="relative overflow-hidden bg-[#F5F9FF] pt-28 pb-14 lg:pt-32 lg:pb-18 border-b border-blue-100/80">
         <div
@@ -124,7 +93,7 @@ export default function AboutPage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                Qodo is a cloud education management platform by {COMPANY.parentCompany}, built to help preschools, schools, and colleges manage daily operations with clarity.
+                Qodo is a cloud education management platform by {COMPANY.parentCompany}, built to help preschools, schools and colleges manage daily operations with clarity.
               </p>
 
               <div className="pt-2">
@@ -162,89 +131,92 @@ export default function AboutPage() {
       {/* 2. WHO WE ARE (Approx 80-100 words) */}
       <section className="py-12 lg:py-16 bg-white border-b border-slate-100">
         <div className="w-full px-6 sm:px-12 lg:px-24">
-          <div className="max-w-4xl mx-auto text-center space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B6EFD]">
-              Who We Are
-            </p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-              Built for Real Campus Operations
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed pt-1">
-              Qodo is an education management platform developed by Qiro Tech Innovation Pvt. Ltd. We serve preschools, daycares, K–12 schools, colleges, and multi-branch educational groups. Managing an institution often involves scattered registers, manual fee tracking, and slow parent communication. Qodo solves this by bringing admissions, student directories, attendance, fee schedules, academics, digital certificates, and mobile communication into one cloud system. Our focus is replacing everyday paperwork with clear, dependable workflows for administrators, teachers, and families.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. OUR MISSION & VISION */}
-      <section className="py-12 lg:py-16 bg-[#F5F9FF] border-b border-blue-100/80">
-        <div className="w-full px-6 sm:px-12 lg:px-24 space-y-8">
-          <div className="max-w-2xl mx-auto text-center space-y-2">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B6EFD]">
-              Purpose &amp; Direction
-            </p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-              Our Mission &amp; Vision
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {/* Mission */}
-            <div className="rounded-3xl border border-[#D6E6FF] bg-white p-7 sm:p-9 space-y-4 shadow-[0_10px_30px_rgba(11,110,253,0.06)]">
-              <div className="w-12 h-12 rounded-2xl bg-[#EBF3FF] text-[#0B6EFD] flex items-center justify-center">
-                <Target className="w-6 h-6" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <div className="rounded-3xl overflow-hidden border border-[#D6E6FF] bg-[#F5F9FF] shadow-[0_18px_46px_rgba(11,110,253,0.10)]">
+                <img
+                  src="/media/images/about%20us%20section%20image.png"
+                  alt="Qodo team collaborating on campus management workflows"
+                  className="w-full h-80 sm:h-[420px] object-cover object-center"
+                />
               </div>
-              <h3 className="text-2xl font-bold text-[#0F172A]">Our Mission</h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                To simplify everyday preschool, school, and college administration through clear software that saves staff time, keeps institutional records accurate, and strengthens parent-educator communication.
-              </p>
             </div>
 
-            {/* Vision */}
-            <div className="rounded-3xl border border-[#D6E6FF] bg-white p-7 sm:p-9 space-y-4 shadow-[0_10px_30px_rgba(11,110,253,0.06)]">
-              <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200/80">
-                <Compass className="w-6 h-6" />
-              </div>
-              <h3 className="text-2xl font-bold text-[#0F172A]">Our Vision</h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                To empower educational institutions at every stage with dependable, accessible digital systems—helping educators spend less time on paperwork and more time supporting student growth.
+            <div className="lg:col-span-6 space-y-4">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B6EFD]">
+                Who We Are
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+                Built for Real Campus Operations
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed pt-1">
+                Qodo is an education management platform developed by Qiro Tech Innovation Pvt. Ltd. We serve preschools, daycares, K12 schools, colleges and multi branch educational groups. Managing an institution often involves scattered registers, manual fee tracking and slow parent communication. Qodo solves this by bringing admissions, student directories, attendance, fee schedules, academics, digital certificates and mobile communication into one cloud system. Our focus is replacing everyday paperwork with clear, dependable workflows for administrators, teachers and families.
               </p>
             </div>
           </div>
         </div>
       </section>
+
+      {/* 3. OUR MISSION & VISION (Scroll-animated staggered pill layout) */}
+      <MissionVisionSection />
 
       {/* 4. OUR CAPABILITIES */}
-      <section className="py-12 lg:py-16 bg-white border-b border-slate-100">
-        <div className="w-full px-6 sm:px-12 lg:px-24 space-y-10">
-          <div className="max-w-2xl mx-auto text-center space-y-2.5">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B6EFD]">
-              Our Capabilities
-            </p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-              What Qodo Delivers
+      <CapabilitiesOrbitalSection />
+
+      {/* 5. WHY CHOOSE QODO? */}
+      <section className="relative overflow-hidden py-16 lg:py-24 border-b border-blue-100/80">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed"
+          style={{
+            backgroundImage: "url('/media/images/Why%20Choose%20Qodo.png')",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/55 via-white/20 to-transparent"
+        />
+
+        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-24 space-y-12">
+          <div className="max-w-3xl mx-auto text-center space-y-3">
+            <div className="inline-flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#0B6EFD]">
+              <span aria-hidden="true" className="w-7 h-[2px] bg-[#0B6EFD] rounded-full" />
+              <span>Why Choose Qodo</span>
+              <span aria-hidden="true" className="w-7 h-[2px] bg-[#0B6EFD] rounded-full" />
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0F172A] tracking-tight leading-tight drop-shadow-[0_1px_12px_rgba(255,255,255,0.85)]">
+              Flexible by Design.{" "}
+              <span className="text-[#0B6EFD]">Built for Adoption.</span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
-              Practical capabilities built to support daily academic and administrative work.
+
+            <p className="text-sm sm:text-base font-medium text-slate-800 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]">
+              Institution specific configuration, practical everyday workflows and dependable onboarding for campuses across India.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CAPABILITIES.map((cap) => {
-              const Icon = cap.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+            {DIFFERENTIATORS.map((item) => {
+              const Icon = item.icon;
               return (
                 <article
-                  key={cap.title}
-                  className="rounded-3xl border border-slate-200/90 bg-white p-7 space-y-3.5 shadow-[0_6px_22px_rgba(15,23,42,0.03)] hover:border-[#0B6EFD]/40 hover:shadow-[0_14px_34px_rgba(11,110,253,0.09)] transition-all"
+                  key={item.number}
+                  className="rounded-2xl border border-white/90 bg-white/78 backdrop-blur-md px-6 py-8 text-center flex flex-col items-center shadow-[0_12px_32px_rgba(15,23,42,0.06)] hover:bg-white/92 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(11,110,253,0.12)] transition-all duration-300"
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-[#EBF3FF] text-[#0B6EFD] flex items-center justify-center">
+                  <span className="text-xs font-semibold tracking-widest text-slate-400">
+                    {item.number}
+                  </span>
+
+                  <div className="mt-3 mb-5 w-12 h-12 rounded-full bg-white border border-[#D6E6FF] shadow-[0_6px_16px_rgba(15,23,42,0.08)] text-[#0B6EFD] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-[#0F172A]">
-                    {cap.title}
+
+                  <h3 className="text-lg font-bold text-[#0F172A] mb-2.5">
+                    {item.title}
                   </h3>
+
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    {cap.description}
+                    {item.description}
                   </p>
                 </article>
               );
@@ -253,74 +225,26 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. WHY CHOOSE QODO? */}
-      <section className="py-12 lg:py-16 bg-[#F5F9FF] border-b border-blue-100/80">
-        <div className="w-full px-6 sm:px-12 lg:px-24 space-y-10">
-          <div className="max-w-2xl mx-auto text-center space-y-2.5">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B6EFD]">
-              Why Choose Qodo?
-            </p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-              Designed for Smooth Adoption
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {DIFFERENTIATORS.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-[#D6E6FF] bg-white p-6 sm:p-7 flex items-start gap-4 shadow-[0_6px_20px_rgba(15,23,42,0.03)]"
-              >
-                <CheckCircle2 className="w-6 h-6 text-[#0B6EFD] shrink-0 mt-0.5" />
-                <div className="space-y-1.5">
-                  <h3 className="text-lg font-bold text-[#0F172A]">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 6. CALL TO ACTION */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#071A3D] via-[#0A2F6E] to-[#0B6EFD] py-14 sm:py-18 text-center text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 right-1/4 w-72 h-72 rounded-full opacity-25 blur-3xl"
-          style={{
-            background: "radial-gradient(circle, #FBBF24 0%, transparent 70%)",
-          }}
-        />
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-24">
-          <div className="max-w-2xl mx-auto space-y-6">
-            <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
-              Let&apos;s Simplify Education Management Together.
-            </h2>
-            <p className="text-sm sm:text-base text-blue-100 leading-relaxed">
-              Connect with {COMPANY.parentCompany} to see how Qodo fits your preschool, school, or college.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 text-sm sm:text-base font-bold shadow-[0_10px_28px_rgba(251,191,36,0.3)] transition-all"
-              >
-                <span>Book a Demo</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-white/35 hover:bg-white/10 text-white text-sm sm:text-base font-semibold transition-colors"
-              >
-                Contact Us
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      <VideoCtaBanner
+        headline="Let's Simplify Education Management Together."
+        description={`Connect with ${COMPANY.parentCompany} to see how Qodo fits your preschool, school, or college.`}
+      >
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 text-sm sm:text-base font-bold shadow-[0_10px_28px_rgba(251,191,36,0.3)] transition-all"
+        >
+          <span>Book a Demo</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+        <Link
+          href="/contact"
+          className="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-white/35 hover:bg-white/10 text-white text-sm sm:text-base font-semibold transition-colors"
+        >
+          Contact Us
+        </Link>
+      </VideoCtaBanner>
+      </div>
+    </GsapSectionTextAnimator>
   );
 }

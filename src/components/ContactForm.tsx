@@ -5,9 +5,9 @@ import { CheckCircle2, Send } from "lucide-react";
 
 const INSTITUTION_TYPES = [
   "Preschool / Daycare",
-  "K–12 School",
+  "K12 School",
   "College / Institute",
-  "Multi-Campus Group",
+  "Multi Campus Group",
 ];
 
 export function ContactForm() {
@@ -144,7 +144,7 @@ export function ContactForm() {
           <input
             id="institutionName"
             type="text"
-            placeholder="Preschool, School, or College name"
+            placeholder="Preschool, School or College name"
             value={formData.institutionName}
             onChange={(e) =>
               setFormData({ ...formData, institutionName: e.target.value })

@@ -14,15 +14,17 @@ import {
   Headphones,
 } from "lucide-react";
 import { COMPANY } from "@/data/qodo";
+import { VideoCtaBanner } from "@/components/VideoCtaBanner";
 
 export const metadata: Metadata = {
   title: `Services | ${COMPANY.brandName}`,
   description:
-    "Preschool/Daycare Management, School Management, and College Management—available as a ready-made cloud platform or tailored to your institution.",
+    "Preschool/Daycare Management, School Management and College Management, available as a ready made cloud platform or tailored to your institution.",
 };
 
 interface ManagementService {
   id: string;
+  href: string;
   number: string;
   title: string;
   tagline: string;
@@ -40,22 +42,23 @@ interface ManagementService {
 const MANAGEMENT_SERVICES: ManagementService[] = [
   {
     id: "preschool-management",
+    href: "/services/preschool",
     number: "01",
     title: "Preschool / Daycare Management",
     tagline: "Playgroup, Nursery, LKG, UKG & Daycare",
     description:
-      "Manage early childhood batches, daily routines, child behaviour notes, automated fee schedules, and instant parent updates from one simple platform.",
+      "Manage early childhood batches, daily routines, child behaviour notes, automated fee schedules and instant parent updates from one simple platform.",
     image: "/media/images/preschool-student.jpg",
     imageAlt: "Preschool and daycare management with Qodo",
     objectPosition: "object-[50%_38%]",
     icon: Baby,
     readyMadePoint:
-      "Start immediately with pre-built Playgroup–UKG batches, parent feeds, and digital fee receipts.",
+      "Start immediately with pre built Playgroup to UKG batches, parent feeds and digital fee receipts.",
     customisedPoint:
-      "Tailor daycare schedules, observation note categories, enquiry forms, and fee cycles to match your center.",
+      "Tailor daycare schedules, observation note categories, enquiry forms and fee cycles to match your center.",
     features: [
       "Playgroup, Nursery, LKG, UKG & Daycare batch setup",
-      "Daily routines, health check-ins & behaviour notes",
+      "Daily routines, health check ins & behaviour notes",
       "Instant child updates on the Parent App",
       "Automated fee schedules & digital receipts",
       "Enquiry tracking & digital admissions",
@@ -64,48 +67,50 @@ const MANAGEMENT_SERVICES: ManagementService[] = [
   },
   {
     id: "school-management",
+    href: "/services/school",
     number: "02",
     title: "School Management",
-    tagline: "Primary, Middle & Senior Secondary (K–12)",
+    tagline: "Primary, Middle & Senior Secondary (K12)",
     description:
-      "Unify grade and section allocation, live student and staff attendance, daily homework, PTM scheduling, fee collection, and digital certificates.",
+      "Unify grade and section allocation, live student and staff attendance, daily homework, PTM scheduling, fee collection and digital certificates.",
     image: "/media/images/school-student.webp",
-    imageAlt: "K-12 school management with Qodo",
+    imageAlt: "K12 school management with Qodo",
     objectPosition: "object-[50%_20%]",
     icon: School,
     readyMadePoint:
-      "Go live quickly with standard grade-section mapping, attendance tracking, homework, and fee collection.",
+      "Go live quickly with standard grade and section mapping, attendance tracking, homework and fee collection.",
     customisedPoint:
-      "Customise fee slabs, bonafide & leaving certificate templates, PTM slot rules, and staff permissions.",
+      "Customise fee slabs, bonafide & leaving certificate templates, PTM slot rules and staff permissions.",
     features: [
       "Grade, section & class teacher allocation",
       "Live student and staff attendance tracking",
       "Homework, timetables & PTM slot scheduling",
-      "Real-time fee collection & due reminders",
+      "Real time fee collection & due reminders",
       "Digital bonafide, offer & leaving certificates",
     ],
     queryTitle: "School Management",
   },
   {
     id: "college-management",
+    href: "/services/college",
     number: "03",
     title: "College Management",
     tagline: "Undergraduate, Postgraduate & Professional Institutes",
     description:
-      "Centralize academic departments, degree programmes, faculty timetables, searchable student records, and course-wise fee analytics.",
+      "Centralize academic departments, degree programmes, faculty timetables, searchable student records and course wise fee analytics.",
     image: "/media/images/college-student.png",
     imageAlt: "College management with Qodo",
     objectPosition: "object-[50%_30%]",
     icon: GraduationCap,
     readyMadePoint:
-      "Launch fast with structured department directories, course batches, and centralized student profiles.",
+      "Launch fast with structured department directories, course batches and centralized student profiles.",
     customisedPoint:
-      "Configure B.Tech, B.Sc, B.A., B.Com & MBA fee slabs, semester rules, and multi-department permissions.",
+      "Configure B.Tech, B.Sc, B.A., B.Com & MBA fee slabs, semester rules and multi department permissions.",
     features: [
       "Departments, degree programmes & semesters",
       "B.Tech, B.Sc, B.A., B.Com & MBA course setup",
       "Faculty coordination & timetable control",
-      "Course-wise fee slabs & pending analytics",
+      "Course wise fee slabs & pending analytics",
       "Centralized searchable student records",
     ],
     queryTitle: "College Management",
@@ -115,17 +120,17 @@ const MANAGEMENT_SERVICES: ManagementService[] = [
 const SUPPORT_SERVICES = [
   {
     title: "Campus Onboarding & Migration",
-    desc: "We import existing student rosters, staff profiles, fee structures, and schedules smoothly.",
+    desc: "We import existing student rosters, staff profiles, fee structures and schedules smoothly.",
     icon: Database,
   },
   {
     title: "Custom Configuration",
-    desc: "Workflows, fee slabs, and role permissions tailored to your preschool, school, or college.",
+    desc: "Workflows, fee slabs and role permissions tailored to your preschool, school or college.",
     icon: SlidersHorizontal,
   },
   {
     title: "Seamless Integrations",
-    desc: "Connect WhatsApp, Email, SMS alerts, digital payment workflows, and report exports.",
+    desc: "Connect WhatsApp, Email, SMS alerts, digital payment workflows and report exports.",
     icon: Plug,
   },
   {
@@ -157,7 +162,7 @@ export default function ServicesPage() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0F172A] leading-[1.12] tracking-tight">
-              Ready-Made or Customised{" "}
+              Ready Made or Customised{" "}
               <span className="relative inline-block text-[#0B6EFD] pb-2">
                 Management Services
                 <svg
@@ -175,7 +180,7 @@ export default function ServicesPage() {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              Every Qodo management service—for Preschools, Schools, and Colleges—can be used right out of the box as a ready-made system or customised around your campus workflows.
+              Every Qodo management service for Preschools, Schools and Colleges can be used right out of the box as a ready made system or customised around your campus workflows.
             </p>
 
             {/* Quick Section Pills matching Navbar Dropdown */}
@@ -201,13 +206,13 @@ export default function ServicesPage() {
             <div className="rounded-3xl border border-slate-200/90 bg-[#F5F9FF] p-7 space-y-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#D6E6FF] text-[#0B6EFD] text-xs font-bold">
                 <Zap className="w-3.5 h-3.5" />
-                <span>Ready-Made Version</span>
+                <span>Ready Made Version</span>
               </div>
               <h2 className="text-xl font-bold text-[#0F172A]">
-                Start Fast With Pre-Built Workflows
+                Start Fast With Pre Built Workflows
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Want to launch quickly without extra setup? Activate Qodo&apos;s ready-to-use admissions, attendance, fee receipts, academics, and parent apps immediately.
+                Want to launch quickly without extra setup? Activate Qodo&apos;s ready to use admissions, attendance, fee receipts, academics and parent apps immediately.
               </p>
             </div>
 
@@ -220,7 +225,7 @@ export default function ServicesPage() {
                 Tailored to Your Exact Institution
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Need specific rules? Our team customises fee slabs, class or department structures, certificate templates, integrations, and role permissions for your campus.
+                Need specific rules? Our team customises fee slabs, class or department structures, certificate templates, integrations and role permissions for your campus.
               </p>
             </div>
           </div>
@@ -267,7 +272,7 @@ export default function ServicesPage() {
                         </span>
                       </span>
                       <span className="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
-                        Ready-Made + Customised
+                        Ready Made + Customised
                       </span>
                     </div>
 
@@ -279,11 +284,11 @@ export default function ServicesPage() {
                       {srv.description}
                     </p>
 
-                    {/* Ready-Made vs Customised Box */}
+                    {/* Ready Made vs Customised Box */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                       <div className="rounded-2xl bg-[#F5F9FF] border border-[#D6E6FF] p-3.5 space-y-1">
                         <div className="text-xs font-bold text-[#0B6EFD]">
-                          Ready-Made Option
+                          Ready Made Option
                         </div>
                         <p className="text-xs text-slate-600 leading-relaxed">
                           {srv.readyMadePoint}
@@ -312,13 +317,19 @@ export default function ServicesPage() {
                     </ul>
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
                     <Link
                       href={`/contact?institution=${encodeURIComponent(srv.queryTitle)}`}
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-sm font-semibold shadow-[0_8px_20px_rgba(11,110,253,0.22)] transition-all"
                     >
                       <span>Book a Demo for {srv.title.split(" ")[0]}</span>
                       <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      href={srv.href}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#D6E6FF] bg-[#F5F9FF] hover:border-[#0B6EFD] text-[#0B6EFD] text-sm font-semibold transition-colors"
+                    >
+                      <span>View Service Details</span>
                     </Link>
                   </div>
                 </div>
@@ -365,27 +376,18 @@ export default function ServicesPage() {
       </section>
 
       {/* 5. SERVICES CTA */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#071A3D] via-[#0A2F6E] to-[#0B6EFD] py-14 sm:py-18 text-center text-white">
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-24">
-          <div className="max-w-2xl mx-auto space-y-5">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Ready-Made or Customised—Let&apos;s Build Your Campus Setup.
-            </h2>
-            <p className="text-sm sm:text-base text-blue-100">
-              Talk to our team to choose the right setup for your preschool, school, or college.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 text-sm sm:text-base font-bold shadow-[0_10px_28px_rgba(251,191,36,0.3)] transition-all"
-              >
-                <span>Contact Our Team</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <VideoCtaBanner
+        headline="Ready Made or Customised, Let's Build Your Campus Setup."
+        description="Talk to our team to choose the right setup for your preschool, school or college."
+      >
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 text-sm sm:text-base font-bold shadow-[0_10px_28px_rgba(251,191,36,0.3)] transition-all"
+        >
+          <span>Contact Our Team</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </VideoCtaBanner>
     </div>
   );
 }

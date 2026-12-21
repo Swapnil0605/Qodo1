@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: `Contact Us | ${COMPANY.brandName}`,
   description:
-    "Have questions about Qodo for your preschool, school, or college? Reach out to our team at Qiro Tech Innovation Pvt. Ltd.",
+    "Have questions about Qodo for your preschool, school or college? Reach out to our team at Qiro Tech Innovation Pvt. Ltd.",
 };
 
 export default function ContactPage() {
@@ -46,7 +46,7 @@ export default function ContactPage() {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-              Have questions about Qodo for your preschool, school, or college? Reach out to our team for demos and software details.
+              Have questions about Qodo for your preschool, school or college? Reach out to our team for demos and software details.
             </p>
           </div>
         </div>

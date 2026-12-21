@@ -83,7 +83,7 @@ export function ExplorePlatformSection() {
           </h2>
 
           <p className="text-base text-slate-600">
-            Watch how Qodo brings admissions, attendance, fees, and parent communication into one simple workspace.
+            Watch how Qodo brings admissions, attendance, fees and parent communication into one simple workspace.
           </p>
         </div>
 

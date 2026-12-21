@@ -8,6 +8,7 @@ interface InstitutionPanel {
   id: string;
   index: string;
   title: string;
+  href: string;
   description: string;
   features: string[];
   image: string;
@@ -20,8 +21,9 @@ const PANELS: InstitutionPanel[] = [
     id: "preschools",
     index: "01",
     title: "Preschools & Daycares",
+    href: "/services/preschool",
     description:
-      "Streamline child management, daily classroom observations, instant parent communication, and automated fee management.",
+      "Streamline child management, daily classroom observations, instant parent communication and automated fee management.",
     features: [
       "Class and daycare management.",
       "Daily child observations and parent updates.",
@@ -34,28 +36,30 @@ const PANELS: InstitutionPanel[] = [
   {
     id: "schools",
     index: "02",
-    title: "K–12 Schools",
+    title: "K12 Schools",
+    href: "/services/school",
     description:
-      "Unify class management, teacher coordination, live attendance, homework tracking, and everyday school administration.",
+      "Unify class management, teacher coordination, live attendance, homework tracking and everyday school administration.",
     features: [
       "Class and section management.",
       "Attendance and homework tracking.",
       "PTM scheduling and fee management.",
     ],
     image: "/media/images/school-student.webp",
-    imageAlt: "K-12 school student studying with textbooks",
+    imageAlt: "K12 school student studying with textbooks",
     objectPosition: "object-[50%_20%]",
   },
   {
     id: "colleges",
     index: "03",
     title: "Colleges & Institutes",
+    href: "/services/college",
     description:
-      "Centralize academic departments, degree courses, faculty coordination, and institutional student records on one platform.",
+      "Centralize academic departments, degree courses, faculty coordination and institutional student records on one platform.",
     features: [
       "Department and degree management.",
       "Faculty and student records.",
-      "Course-wise fee management.",
+      "Course wise fee management.",
     ],
     image: "/media/images/college-student.png",
     imageAlt: "College students collaborating on laptop",
@@ -241,7 +245,7 @@ export function WhoWeServeSection() {
 
                         <div className="pt-5">
                           <Link
-                            href="/services"
+                            href={panel.href}
                             onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-sm font-semibold shadow-[0_8px_20px_rgba(11,110,253,0.22)] transition-all"
                           >

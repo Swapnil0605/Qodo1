@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
 import { COMPANY } from "@/data/qodo";
 
 export const metadata: Metadata = {
   title: `${COMPANY.brandName} | Education Management Software for Preschools, Schools & Colleges`,
   description: COMPANY.description,
+  icons: {
+    icon: "/media/images/Tab_image.png",
+    shortcut: "/media/images/Tab_image.png",
+    apple: "/media/images/Tab_image.png",
+  },
 };
 
 export default function RootLayout({
@@ -28,6 +34,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsAppFloatingButton />
       </body>
     </html>
   );

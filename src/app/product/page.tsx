@@ -15,42 +15,43 @@ import {
   ProductInteractiveShowcase,
   SaasPricingSection,
 } from "@/components/ProductClientSections";
+import { VideoCtaBanner } from "@/components/VideoCtaBanner";
 
 export const metadata: Metadata = {
   title: `Product & SaaS Pricing | ${COMPANY.brandName}`,
   description:
-    "Explore Qodo's cloud SaaS education management software, mobile app screens, and flexible subscription plans for preschools, K-12 schools, and colleges.",
+    "Explore Qodo's cloud SaaS education management software, mobile app screens and flexible subscription plans for preschools, K12 schools and colleges.",
 };
 
 const PRODUCT_MODULES = [
   {
     title: "Student Management",
-    desc: "Capture enquiries, digitize admissions, organize class/course directories, and issue bonafide or leaving certificates.",
+    desc: "Capture enquiries, digitize admissions, organize class or course directories and issue bonafide or leaving certificates.",
     icon: Users,
   },
   {
     title: "Attendance",
-    desc: "Track daily student and staff attendance in real time across preschool batches, school sections, and college departments.",
+    desc: "Track daily student and staff attendance in real time across preschool batches, school sections and college departments.",
     icon: CalendarCheck2,
   },
   {
     title: "Fee Management",
-    desc: "Automate fee schedules, course-wise fee slabs, payment tracking, due reminders, and instant digital receipts.",
+    desc: "Automate fee schedules, course wise fee slabs, payment tracking, due reminders and instant digital receipts.",
     icon: CreditCard,
   },
   {
     title: "Academic Management",
-    desc: "Manage classes, subjects, daily homework, timetables, and PTM slot scheduling from one workspace.",
+    desc: "Manage classes, subjects, daily homework, timetables and PTM slot scheduling from one workspace.",
     icon: BookOpen,
   },
   {
     title: "Parent Communication",
-    desc: "Send instant announcements, daily child observations, health notes, and updates straight to the parent mobile app.",
+    desc: "Send instant announcements, daily child observations, health notes and updates straight to the parent mobile app.",
     icon: MessageSquareHeart,
   },
   {
     title: "Reports & Analytics",
-    desc: "Monitor admissions trends, fee collections vs. pending dues, and daily attendance metrics at a glance.",
+    desc: "Monitor admissions trends, fee collections vs. pending dues and daily attendance metrics at a glance.",
     icon: BarChart3,
   },
 ];
@@ -96,7 +97,7 @@ export default function ProductPage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                Cloud-hosted education management software with dedicated web and mobile portals—tailored to your preschool, K–12 school, or college.
+                Cloud hosted education management software with dedicated web and mobile portals tailored to your preschool, K12 school or college.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -199,27 +200,18 @@ export default function ProductPage() {
       </section>
 
       {/* 5. BOTTOM CTA */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#071A3D] via-[#0A2F6E] to-[#0B6EFD] py-14 sm:py-18 text-center text-white">
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-24">
-          <div className="max-w-2xl mx-auto space-y-5">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Ready for a Tailored SaaS Quote?
-            </h2>
-            <p className="text-sm sm:text-base text-blue-100">
-              Tell us about your student strength and campus branches—our team will share a transparent subscription plan.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 text-sm sm:text-base font-bold shadow-[0_10px_28px_rgba(251,191,36,0.3)] transition-all"
-              >
-                <span>Request Custom Pricing</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <VideoCtaBanner
+        headline="Ready for a Tailored SaaS Quote?"
+        description="Tell us about your student strength and campus branches and our team will share a transparent subscription plan."
+      >
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 text-sm sm:text-base font-bold shadow-[0_10px_28px_rgba(251,191,36,0.3)] transition-all"
+        >
+          <span>Request Custom Pricing</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </VideoCtaBanner>
     </div>
   );
 }

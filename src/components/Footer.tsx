@@ -23,7 +23,7 @@ export function Footer() {
               Empowering preschools, schools and colleges with intelligent education management solutions.
             </p>
             <p className="text-xs text-blue-300 font-medium">
-              An education-management platform by {COMPANY.parentCompany}
+              An education management platform by {COMPANY.parentCompany}
             </p>
             {/* Social Links */}
             <div className="flex items-center gap-3 pt-1">

@@ -10,7 +10,7 @@ const PRODUCT_SCREENS = [
     label: "01. Admin Portal Overview",
     tag: "Leadership",
     title: "Live Campus Overview & Quick ERP Actions",
-    desc: "Monitor total students, teachers, attendance, fee dues, and monthly enquiry-to-admission trends from one mobile screen.",
+    desc: "Monitor total students, teachers, attendance, fee dues and monthly enquiry to admission trends from one mobile screen.",
     image: "/media/images/super_portal1.png",
   },
   {
@@ -18,7 +18,7 @@ const PRODUCT_SCREENS = [
     label: "02. Unified Module Hub",
     tag: "Navigation",
     title: "All Academic Modules in One Hub",
-    desc: "Quickly jump between students, staff, classes, timetables, certificates, and student observation notes.",
+    desc: "Quickly jump between students, staff, classes, timetables, certificates and student observation notes.",
     image: "/media/images/super_menu.png",
   },
   {
@@ -26,23 +26,23 @@ const PRODUCT_SCREENS = [
     label: "03. Preschool Classrooms",
     tag: "Early Learning",
     title: "Preschool & Daycare Batch Setup",
-    desc: "Organize Playgroup, Nursery, LKG, UKG, and Daycare batches with class teacher assignments.",
+    desc: "Organize Playgroup, Nursery, LKG, UKG and Daycare batches with class teacher assignments.",
     image: "/media/images/preschool_classes.png",
   },
   {
     id: "school-classes",
-    label: "04. K–12 School Classes",
-    tag: "K–12",
+    label: "04. K12 School Classes",
+    tag: "K12",
     title: "Primary & Secondary Grade Mapping",
-    desc: "Manage grades, sections, daily homework, and parent-teacher meeting schedules smoothly.",
+    desc: "Manage grades, sections, daily homework and parent teacher meeting schedules smoothly.",
     image: "/media/images/school_classes.png",
   },
   {
     id: "college-courses",
     label: "05. College Departments",
-    tag: "Higher-Ed",
+    tag: "Higher Ed",
     title: "Departments & Degree Programmes",
-    desc: "Configure B.Tech, B.Sc, B.A., B.Com, and MBA courses with faculty coordination and centralized student records.",
+    desc: "Configure B.Tech, B.Sc, B.A., B.Com and MBA courses with faculty coordination and centralized student records.",
     image: "/media/images/college_classes.png",
   },
   {
@@ -50,15 +50,15 @@ const PRODUCT_SCREENS = [
     label: "06. Preschool Fee Collection",
     tag: "Finance",
     title: "Expected vs. Collected Fee Tracking",
-    desc: "Filter students by batch, track pending fee dues, send reminders, and issue instant digital receipts.",
+    desc: "Filter students by batch, track pending fee dues, send reminders and issue instant digital receipts.",
     image: "/media/images/fee_mangt_preschool.png",
   },
   {
     id: "college-fees",
-    label: "07. Course-Wise College Fees",
+    label: "07. Course Wise College Fees",
     tag: "Finance",
-    title: "Course-Wise Fee Slabs & Analytics",
-    desc: "Track semester fee slabs, collected revenue, and department-wise pending analytics in real time.",
+    title: "Course Wise Fee Slabs & Analytics",
+    desc: "Track semester fee slabs, collected revenue and department wise pending analytics in real time.",
     image: "/media/images/fee_mangt_clg.png",
   },
   {
@@ -66,7 +66,7 @@ const PRODUCT_SCREENS = [
     label: "08. Staff & Role Permissions",
     tag: "Access Control",
     title: "Staff Onboarding & Role Portals",
-    desc: "Add teachers, faculty, and school admins with granular permissions tailored to each role.",
+    desc: "Add teachers, faculty and school admins with granular permissions tailored to each role.",
     image: "/media/images/staff_mem_add.png",
   },
   {
@@ -74,7 +74,7 @@ const PRODUCT_SCREENS = [
     label: "09. Student Notes & Parent Sync",
     tag: "Communication",
     title: "Categorized Observations for Parents",
-    desc: "Share academic, behaviour, and health notes directly with parents through the mobile app.",
+    desc: "Share academic, behaviour and health notes directly with parents through the mobile app.",
     image: "/media/images/student_note.png",
   },
   {
@@ -106,8 +106,8 @@ const SAAS_PLANS: PricingPlan[] = [
     tier: "Starter SaaS",
     name: "Early Learning",
     audience: "For Preschools, Playgroups & Daycares",
-    annualNote: "Per-branch cloud subscription • Best annual value",
-    termNote: "Flexible term-by-term cloud subscription",
+    annualNote: "Per branch cloud subscription • Best annual value",
+    termNote: "Flexible term by term cloud subscription",
     features: [
       "Playgroup, Nursery, LKG, UKG & Daycare batches",
       "Enquiries & paperless digital admissions",
@@ -123,7 +123,7 @@ const SAAS_PLANS: PricingPlan[] = [
     id: "school",
     tier: "Most Popular",
     name: "Campus Pro",
-    audience: "For K–12 Schools & Academies",
+    audience: "For K12 Schools & Academies",
     annualNote: "Scaled by student strength • Annual billing",
     termNote: "Scaled by student strength • Term billing",
     popular: true,
@@ -132,31 +132,31 @@ const SAAS_PLANS: PricingPlan[] = [
       "Grade, section & class teacher allocation",
       "Live student & staff attendance tracking",
       "Homework, timetables & PTM slot scheduling",
-      "Real-time fee collection & due reminders",
-      "1-click digital bonafide & leaving certificates",
+      "Real time fee collection & due reminders",
+      "1 click digital bonafide & leaving certificates",
       "WhatsApp, Email & SMS alert integrations",
     ],
     ctaLabel: "Get School Pricing",
-    queryPlan: "Campus Pro SaaS Plan (K-12 School)",
+    queryPlan: "Campus Pro SaaS Plan (K12 School)",
   },
   {
     id: "enterprise",
     tier: "Enterprise SaaS",
-    name: "Higher-Ed & Multi-Campus",
+    name: "Higher Ed & Multi Campus",
     audience: "For Colleges, Institutes & Campus Groups",
-    annualNote: "Custom multi-branch licensing • Dedicated SLA",
+    annualNote: "Custom multi branch licensing • Dedicated SLA",
     termNote: "Custom semester licensing • Dedicated SLA",
     features: [
       "Everything in Campus Pro",
       "Departments, semesters & degree programmes",
       "B.Tech, B.Sc, B.A., B.Com & MBA course setup",
-      "Course-wise fee slabs & pending analytics",
+      "Course wise fee slabs & pending analytics",
       "Centralized searchable student directory",
-      "Multi-branch control & granular RBAC roles",
+      "Multi branch control & granular RBAC roles",
       "Full data migration & priority support",
     ],
     ctaLabel: "Request Enterprise Quote",
-    queryPlan: "Enterprise SaaS Plan (College / Multi-Campus)",
+    queryPlan: "Enterprise SaaS Plan (College / Multi Campus)",
   },
 ];
 
@@ -253,7 +253,7 @@ export function SaasPricingSection() {
           </h2>
 
           <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
-            Pay only for what your institution needs. Hosted in the cloud with automatic updates, mobile access, and onboarding included.
+            Pay only for what your institution needs. Hosted in the cloud with automatic updates, mobile access and onboarding included.
           </p>
 
           {/* Annual vs Term Billing Toggle */}
@@ -370,7 +370,7 @@ export function SaasPricingSection() {
             },
             {
               icon: ShieldCheck,
-              title: "Role-Based Access",
+              title: "Role Based Access",
               desc: "Separate scoped views for admins, staff & parents.",
             },
             {

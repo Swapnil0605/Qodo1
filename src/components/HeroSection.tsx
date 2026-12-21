@@ -38,7 +38,7 @@ export function HeroSection() {
   return (
     <section
       id="hero-section"
-      className="relative overflow-hidden min-h-screen flex items-center bg-white pt-24 pb-20 lg:pt-28 lg:pb-24"
+      className="sticky top-0 z-0 overflow-hidden min-h-screen flex items-center bg-white pt-24 pb-20 lg:pt-28 lg:pb-24"
     >
       {/* =====================================================================
           DECORATIVE CSS / SVG BACKGROUND (z-0, lightweight, no large bg image)
@@ -162,7 +162,7 @@ export function HeroSection() {
 
             {/* Subtitle */}
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-lg">
-              A flexible platform with ready-to-use features and customised solutions for preschools, schools and colleges.
+              A flexible platform with ready to use features and customised solutions for preschools, schools and colleges.
             </p>
 
             {/* Primary Hero CTA */}

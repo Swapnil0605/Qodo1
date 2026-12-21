@@ -41,7 +41,7 @@ const OUTER_FEATURES: OrbitFeature[] = [
   {
     id: "attendance",
     label: "Attendance",
-    shortDesc: "Real-time student and staff attendance tracking across batches.",
+    shortDesc: "Real time student and staff attendance tracking across batches.",
     metric: "Live Sync",
     angleDeg: 60,
     icon: CalendarCheck2,
@@ -147,7 +147,7 @@ export function ManageEducationSection() {
                   <strong className="text-slate-950 font-semibold">
                     Built for your whole team.
                   </strong>{" "}
-                  Separate logins for principals, teachers, staff, and parents.
+                  Separate logins for principals, teachers, staff and parents.
                 </p>
               </div>
 
@@ -159,7 +159,7 @@ export function ManageEducationSection() {
                   <strong className="text-slate-950 font-semibold">
                     Less manual paperwork.
                   </strong>{" "}
-                  Admissions, attendance, fees, and certificates stay updated together.
+                  Admissions, attendance, fees and certificates stay updated together.
                 </p>
               </div>
 
@@ -171,7 +171,7 @@ export function ManageEducationSection() {
                   <strong className="text-slate-950 font-semibold">
                     Instant parent updates.
                   </strong>{" "}
-                  Share homework, daily notes, and fee receipts right on the app.
+                  Share homework, daily notes and fee receipts right on the app.
                 </p>
               </div>
             </div>
