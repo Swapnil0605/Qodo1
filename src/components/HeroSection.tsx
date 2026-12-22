@@ -38,7 +38,7 @@ export function HeroSection() {
   return (
     <section
       id="hero-section"
-      className="sticky top-0 z-0 overflow-hidden min-h-screen flex items-center bg-white pt-24 pb-20 lg:pt-28 lg:pb-24"
+      className="relative lg:sticky lg:top-0 z-0 overflow-hidden min-h-screen flex items-center bg-white pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pb-24"
     >
       {/* =====================================================================
           DECORATIVE CSS / SVG BACKGROUND (z-0, lightweight, no large bg image)
@@ -139,7 +139,7 @@ export function HeroSection() {
                 />
               </svg>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.1] tracking-tight text-[#0F172A]">
+              <h1 className="text-[30px] sm:text-5xl lg:text-[54px] font-extrabold leading-[1.1] tracking-tight text-[#0F172A]">
                 Manage. Connect.
                 <br />
                 <span className="relative inline-block text-[#0B6EFD] pb-3">

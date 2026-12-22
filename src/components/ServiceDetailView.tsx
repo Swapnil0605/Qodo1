@@ -53,7 +53,7 @@ export function ServiceDetailView({ content }: ServiceDetailViewProps) {
                   </div>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-[#0F172A] leading-[1.12] tracking-tight">
+                <h1 className="text-[28px] sm:text-5xl lg:text-[50px] font-extrabold text-[#0F172A] leading-[1.12] tracking-tight">
                   {content.heroTitleLine1}
                   <br />
                   <span className="relative inline-block text-[#0B6EFD] pb-2">

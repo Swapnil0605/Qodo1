@@ -151,7 +151,7 @@ export function HowQodoWorksSection() {
 
                   {/* Layered 3D Hexagon Container with Custom Step Illustration */}
                   <div
-                    className={`relative w-52 h-56 sm:w-56 sm:h-60 flex items-center justify-center transition-transform duration-500 ${
+                    className={`relative w-44 sm:w-52 lg:w-full max-w-[216px] aspect-[200/220] flex items-center justify-center transition-transform duration-500 ${
                       active ? "-translate-y-2 scale-[1.03]" : ""
                     }`}
                   >

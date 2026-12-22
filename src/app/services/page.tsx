@@ -175,19 +175,6 @@ export default function ServicesPage() {
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
               Every Qodo management service for Preschools, Schools and Colleges can be used right out of the box as a ready made system or customised around your campus workflows.
             </p>
-
-            {/* Quick Section Pills matching Navbar Dropdown */}
-            <div className="flex flex-wrap gap-3 pt-2">
-              {MANAGEMENT_SERVICES.map((srv) => (
-                <a
-                  key={srv.id}
-                  href={`#${srv.id}`}
-                  className="px-4 py-2 rounded-full bg-white border border-[#D6E6FF] hover:border-[#0B6EFD] text-xs sm:text-sm font-semibold text-[#0F172A] hover:text-[#0B6EFD] transition-colors shadow-xs"
-                >
-                  {srv.title}
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       </section>

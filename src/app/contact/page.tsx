@@ -191,7 +191,7 @@ export default function ContactPage() {
           </div>
 
           {/* Interactive Map Frame with Floating Office Card & Directions CTA */}
-          <div className="relative rounded-3xl overflow-hidden border border-white/15 shadow-[0_24px_64px_rgba(0,0,0,0.45)] h-[440px] sm:h-[490px] lg:h-[520px] bg-slate-900">
+          <div className="relative rounded-3xl overflow-hidden border border-white/15 shadow-[0_24px_64px_rgba(0,0,0,0.45)] h-[380px] sm:h-[460px] lg:h-[520px] bg-slate-900">
             <iframe
               title="Qiro Tech Innovation Pvt. Ltd. Location Map"
               src="https://maps.google.com/maps?q=Office+No.+602,+Vantage+Capital,+near+Laxmi+Chowk+Road,+Phase+1,+Hinjawadi,+Pune,+Maharashtra+411057&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -242,7 +242,7 @@ export default function ContactPage() {
               href="https://maps.google.com/?q=Vantage+Capital+Hinjawadi+Pune+411057"
               target="_blank"
               rel="noopener noreferrer"
-              className="absolute bottom-5 right-5 z-10 inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_12px_30px_rgba(11,110,253,0.45)] transition-all"
+              className="absolute inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-5 sm:right-5 z-10 inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-[11px] sm:text-sm font-bold uppercase tracking-wider shadow-[0_12px_30px_rgba(11,110,253,0.45)] transition-all"
             >
               <Navigation className="w-4 h-4 shrink-0" />
               <span>Get Directions in Google Maps</span>

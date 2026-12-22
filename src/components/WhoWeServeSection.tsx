@@ -88,10 +88,10 @@ export function WhoWeServeSection() {
       className="bg-[#F5F9FF] py-14 lg:py-18 border-t border-blue-100/80 overflow-hidden"
     >
       <div className="w-full px-6 sm:px-12 lg:px-24">
-        {/* Horizontal Structure: Left Narrow Heading | Empty Gap | 3 Accordion Panels */}
-        <div className="flex flex-col lg:flex-row lg:items-stretch gap-8 lg:gap-10 xl:gap-14">
-          {/* Far-Left Dedicated Narrow Vertical Heading Column */}
-          <div className="lg:w-[200px] xl:w-[230px] shrink-0 flex flex-col justify-between py-2">
+        {/* Horizontal Structure: Stacked below xl (clean 1024px fit), Left Narrow Heading | Gap | 3 Panels on xl+ */}
+        <div className="flex flex-col xl:flex-row xl:items-stretch gap-8 xl:gap-12">
+          {/* Far-Left Dedicated Narrow Vertical Heading Column on xl+ */}
+          <div className="xl:w-[230px] shrink-0 flex flex-col justify-between py-2">
             <div className="space-y-4">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B6EFD]">
                 Who We Serve
@@ -152,9 +152,19 @@ export function WhoWeServeSection() {
               return (
                 <article
                   key={panel.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isExpanded}
                   onMouseEnter={() => setActiveId(panel.id)}
+                  onFocus={() => setActiveId(panel.id)}
                   onClick={() => setActiveId(panel.id)}
-                  className={`relative min-w-0 rounded-3xl overflow-hidden border transition-[flex-grow,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveId(panel.id);
+                    }
+                  }}
+                  className={`relative min-w-0 rounded-3xl overflow-hidden border transition-[flex-grow,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#0B6EFD] ${
                     isExpanded
                       ? "lg:flex-[3.4] bg-white border-[#D6E6FF] shadow-[0_18px_44px_rgba(11,110,253,0.10)]"
                       : "lg:flex-[1] bg-[#EBF3FF] hover:bg-[#DCEBFF] border-[#D6E6FF] shadow-[0_6px_18px_rgba(15,23,42,0.03)]"
@@ -202,7 +212,7 @@ export function WhoWeServeSection() {
                         : "hidden lg:block lg:opacity-0 lg:pointer-events-none"
                     }`}
                   >
-                    <div className="h-full w-full lg:min-w-[440px] xl:min-w-[500px] grid grid-cols-1 md:grid-cols-12">
+                    <div className="h-full w-full grid grid-cols-1 md:grid-cols-12">
                       {/* Left Portrait Image */}
                       <div className="md:col-span-5 relative h-64 md:h-full bg-slate-100 overflow-hidden">
                         <img

@@ -1,15 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Users,
-  CalendarCheck2,
-  CreditCard,
-  BookOpen,
-  MessageSquareHeart,
-  BarChart3,
-  ArrowRight,
-  Layers,
-} from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import { COMPANY } from "@/data/qodo";
 import {
   ProductInteractiveShowcase,
@@ -22,39 +13,6 @@ export const metadata: Metadata = {
   description:
     "Explore Qodo's cloud SaaS education management software, mobile app screens and flexible subscription plans for preschools, K12 schools and colleges.",
 };
-
-const PRODUCT_MODULES = [
-  {
-    title: "Student Management",
-    desc: "Capture enquiries, digitize admissions, organize class or course directories and issue bonafide or leaving certificates.",
-    icon: Users,
-  },
-  {
-    title: "Attendance",
-    desc: "Track daily student and staff attendance in real time across preschool batches, school sections and college departments.",
-    icon: CalendarCheck2,
-  },
-  {
-    title: "Fee Management",
-    desc: "Automate fee schedules, course wise fee slabs, payment tracking, due reminders and instant digital receipts.",
-    icon: CreditCard,
-  },
-  {
-    title: "Academic Management",
-    desc: "Manage classes, subjects, daily homework, timetables and PTM slot scheduling from one workspace.",
-    icon: BookOpen,
-  },
-  {
-    title: "Parent Communication",
-    desc: "Send instant announcements, daily child observations, health notes and updates straight to the parent mobile app.",
-    icon: MessageSquareHeart,
-  },
-  {
-    title: "Reports & Analytics",
-    desc: "Monitor admissions trends, fee collections vs. pending dues and daily attendance metrics at a glance.",
-    icon: BarChart3,
-  },
-];
 
 export default function ProductPage() {
   return (
@@ -138,46 +96,7 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* 2. CORE PLATFORM MODULES */}
-      <section className="py-12 lg:py-16 bg-white">
-        <div className="w-full px-6 sm:px-12 lg:px-24 space-y-10">
-          <div className="max-w-2xl space-y-2.5">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B6EFD]">
-              Included Software Suite
-            </p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-              Six Core Modules in One Subscription
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600">
-              Every module stays connected so your team enters data once and uses it across the campus.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PRODUCT_MODULES.map((mod) => {
-              const Icon = mod.icon;
-              return (
-                <article
-                  key={mod.title}
-                  className="rounded-3xl border border-slate-200/80 bg-white p-7 space-y-3.5 shadow-[0_8px_28px_rgba(15,23,42,0.04)] hover:border-[#0B6EFD]/40 hover:shadow-[0_16px_40px_rgba(11,110,253,0.10)] transition-all"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-[#EBF3FF] text-[#0B6EFD] flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-xl font-bold text-[#0F172A]">
-                    {mod.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {mod.desc}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. QODO SAAS-BASED PRODUCT PRICING */}
+      {/* 2. QODO SAAS PRODUCT PRICING */}
       <SaasPricingSection />
 
       {/* 4. INTERACTIVE MOBILE APP SCREEN TOUR */}

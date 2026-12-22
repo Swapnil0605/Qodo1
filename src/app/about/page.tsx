@@ -228,7 +228,7 @@ export default function AboutPage() {
       {/* 6. CALL TO ACTION */}
       <VideoCtaBanner
         headline="Let's Simplify Education Management Together."
-        description={`Connect with ${COMPANY.parentCompany} to see how Qodo fits your preschool, school, or college.`}
+        description={`Connect with ${COMPANY.parentCompany} to see how Qodo fits your preschool, school or college.`}
       >
         <Link
           href="/contact"

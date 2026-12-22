@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Calendar, ChevronDown, ArrowRight } from "lucide-react";
+import { Menu, X, Calendar, ChevronDown, ArrowRight, ArrowUpRight } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -74,6 +74,7 @@ export function Navbar() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setServicesOpen(false);
+        setMobileOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -83,6 +84,15 @@ export function Navbar() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
 
   return (
     <header
@@ -110,7 +120,7 @@ export function Navbar() {
 
         {/* Center Navigation: Home, About Us, Product, Services Dropdown, Contact Us */}
         <nav
-          className="hidden md:flex items-center gap-7 lg:gap-9"
+          className="hidden lg:flex items-center gap-5 xl:gap-9"
           aria-label="Primary Navigation"
         >
           {NAV_LINKS.map((item) => {
@@ -132,7 +142,7 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setServicesOpen(false)}
-                      className={`relative py-1.5 text-[16px] lg:text-[17px] font-medium transition-colors ${
+                      className={`relative py-1.5 text-[15.5px] xl:text-[17px] font-medium whitespace-nowrap transition-colors ${
                         active
                           ? "text-[#0B6EFD] font-semibold"
                           : "text-slate-900 hover:text-[#0B6EFD]"
@@ -224,7 +234,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative py-1.5 text-[16px] lg:text-[17px] font-medium transition-colors ${
+                className={`relative py-1.5 text-[15.5px] xl:text-[17px] font-medium whitespace-nowrap transition-colors ${
                   active
                     ? "text-[#0B6EFD] font-semibold"
                     : "text-slate-900 hover:text-[#0B6EFD]"
@@ -243,115 +253,178 @@ export function Navbar() {
         </nav>
 
         {/* Right Primary CTA */}
-        <div className="hidden md:flex items-center shrink-0">
+        <div className="hidden lg:flex items-center shrink-0">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-[16px] font-semibold shadow-[0_8px_22px_rgba(11,110,253,0.25)] transition-all"
+            className="inline-flex items-center gap-2 px-5 xl:px-6 py-2.5 rounded-full bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-[15px] xl:text-[16px] font-semibold whitespace-nowrap shadow-[0_8px_22px_rgba(11,110,253,0.25)] transition-all"
           >
             <Calendar className="w-[17px] h-[17px]" />
             <span>Book a Demo</span>
           </Link>
         </div>
 
-        {/* Mobile Menu Toggle */}
+        {/* Mobile & Tablet Menu Toggle */}
         <button
           type="button"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 rounded-lg text-slate-900 hover:bg-slate-100 transition-colors"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="lg:hidden w-10 h-10 rounded-xl border border-slate-200/90 bg-white/90 text-slate-900 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
           aria-label="Toggle Menu"
+          aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Slide-Over Drawer Navigation */}
       {mobileOpen && (
-        <div className="md:hidden mt-2 rounded-2xl bg-white border border-slate-200 px-4 py-4 space-y-2 shadow-xl">
-          {NAV_LINKS.map((item) => {
-            const isServices = item.href === "/services";
-            const active = isServices
-              ? pathname === "/services" || pathname.startsWith("/services/")
-              : pathname === item.href;
+        <div
+          className="lg:hidden fixed inset-0 z-50 flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+        >
+          {/* Dimmed Backdrop Overlay */}
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 bg-slate-950/45 backdrop-blur-[2px]"
+          />
 
-            if (isServices) {
-              return (
-                <div key={item.href} className="space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Link
-                      href={item.href}
-                      className={`flex-1 px-3 py-2.5 rounded-lg text-base font-medium ${
-                        active
-                          ? "bg-[#EBF3FF] text-[#0B6EFD] font-semibold"
-                          : "text-slate-800 hover:bg-slate-50"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                    <button
-                      type="button"
-                      aria-label="Expand Services"
-                      aria-expanded={mobileServicesOpen}
-                      onClick={() => setMobileServicesOpen((prev) => !prev)}
-                      className="p-2.5 rounded-lg text-slate-700 hover:bg-slate-50"
-                    >
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${
-                          mobileServicesOpen ? "rotate-180" : ""
+          {/* Left Slide-Over Panel */}
+          <div className="relative z-10 w-[82%] max-w-[330px] h-full bg-white shadow-[0_24px_60px_rgba(15,23,42,0.28)] flex flex-col justify-between">
+            {/* Drawer Header: Qodo Logo + Brand Name + Circular Close Button */}
+            <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2.5 min-w-0"
+              >
+                <img
+                  src="/media/images/qodo-logo.png"
+                  alt="Qodo Education Management"
+                  className="h-9 w-auto object-contain shrink-0"
+                />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close Menu"
+                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Vertical Navigation Stack */}
+            <nav
+              aria-label="Mobile Primary Navigation"
+              className="flex-1 overflow-y-auto divide-y divide-slate-100"
+            >
+              {NAV_LINKS.map((item) => {
+                const isServices = item.href === "/services";
+                const active = isServices
+                  ? pathname === "/services" || pathname.startsWith("/services/")
+                  : pathname === item.href;
+
+                if (isServices) {
+                  return (
+                    <div key={item.href}>
+                      <div
+                        className={`flex items-center justify-between transition-colors ${
+                          active ? "bg-[#EBF3FF]" : "hover:bg-slate-50"
                         }`}
-                      />
-                    </button>
-                  </div>
-
-                  {mobileServicesOpen && (
-                    <div className="pl-4 pr-2 py-2 space-y-2.5 border-l-2 border-blue-100 ml-3">
-                      <span className="block text-xs font-extrabold uppercase tracking-[0.14em] text-[#0F172A]">
-                        Services
-                      </span>
-                      {SERVICE_DROPDOWN_ITEMS.map((sub) => {
-                        const subActive = pathname === sub.href;
-                        return (
-                          <Link
-                            key={sub.href}
-                            href={sub.href}
-                            className={`flex items-center justify-between py-1.5 text-sm ${
-                              subActive
-                                ? "text-[#0B6EFD] font-semibold"
-                                : "text-slate-700 hover:text-[#0B6EFD]"
+                      >
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={`flex-1 px-6 py-4 text-sm font-bold uppercase tracking-[0.06em] ${
+                            active ? "text-[#0B6EFD]" : "text-[#0F172A]"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          aria-label="Expand Services"
+                          aria-expanded={mobileServicesOpen}
+                          onClick={() =>
+                            setMobileServicesOpen((prev) => !prev)
+                          }
+                          className={`px-5 py-4 transition-colors cursor-pointer ${
+                            active ? "text-[#0B6EFD]" : "text-slate-600"
+                          }`}
+                        >
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              mobileServicesOpen ? "rotate-180" : ""
                             }`}
+                          />
+                        </button>
+                      </div>
+
+                      {mobileServicesOpen && (
+                        <div className="bg-[#F5F9FF]/75 px-6 py-3 space-y-2 border-t border-slate-100">
+                          {SERVICE_DROPDOWN_ITEMS.map((sub) => {
+                            const subActive = pathname === sub.href;
+                            return (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                onClick={() => setMobileOpen(false)}
+                                className={`flex items-center justify-between py-2 text-xs font-semibold uppercase tracking-[0.05em] ${
+                                  subActive
+                                    ? "text-[#0B6EFD]"
+                                    : "text-slate-700 hover:text-[#0B6EFD]"
+                                }`}
+                              >
+                                <span>{sub.label}</span>
+                                <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                              </Link>
+                            );
+                          })}
+                          <Link
+                            href="/services"
+                            onClick={() => setMobileOpen(false)}
+                            className="flex items-center justify-between pt-2 border-t border-blue-100/80 text-xs font-semibold uppercase tracking-[0.05em] text-slate-500 hover:text-[#0B6EFD]"
                           >
-                            <span>{sub.label}</span>
+                            <span>All Services</span>
                             <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
                           </Link>
-                        );
-                      })}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-              );
-            }
+                  );
+                }
 
-            return (
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block px-6 py-4 text-sm font-bold uppercase tracking-[0.06em] transition-colors ${
+                      active
+                        ? "bg-[#EBF3FF] text-[#0B6EFD]"
+                        : "text-[#0F172A] hover:bg-slate-50"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Drawer Bottom Sticky CTA */}
+            <div className="p-5 border-t border-slate-100 bg-white shrink-0">
               <Link
-                key={item.href}
-                href={item.href}
-                className={`block px-3 py-2.5 rounded-lg text-base font-medium ${
-                  active
-                    ? "bg-[#EBF3FF] text-[#0B6EFD] font-semibold"
-                    : "text-slate-800 hover:bg-slate-50"
-                }`}
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-xs sm:text-sm font-bold uppercase tracking-[0.08em] shadow-[0_10px_24px_rgba(11,110,253,0.28)] transition-all"
               >
-                {item.label}
+                <span>Book a Demo</span>
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
-            );
-          })}
-          <div className="pt-2">
-            <Link
-              href="/contact"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#0B6EFD] text-white text-base font-semibold"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>Book a Demo</span>
-            </Link>
+            </div>
           </div>
         </div>
       )}

@@ -16,7 +16,7 @@ export function VideoCtaBanner({
   return (
     <section
       id={id}
-      className="relative overflow-hidden py-14 sm:py-16 lg:py-20 text-center text-white border-t border-slate-100"
+      className="relative overflow-hidden min-h-[330px] sm:min-h-[360px] lg:min-h-[390px] flex items-center py-14 sm:py-16 lg:py-20 text-center text-white border-t border-slate-100"
     >
       {/* Full-Section Background Looping Video */}
       <video

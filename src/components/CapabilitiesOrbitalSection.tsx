@@ -126,9 +126,9 @@ export function CapabilitiesOrbitalSection() {
 
           {/* Right Column: Orbital Circle Diagram (Desktop & Tablet) */}
           <div className="xl:col-span-8 flex items-center justify-center">
-            <div className="hidden md:flex relative w-full h-[445px] xl:h-[460px] 2xl:h-[520px] items-center justify-center">
+            <div className="hidden md:flex relative w-full h-[400px] lg:h-[470px] xl:h-[460px] 2xl:h-[520px] items-center justify-center">
               <div
-                className="relative shrink-0 scale-[0.85] xl:scale-[0.88] 2xl:scale-100 origin-center transition-transform duration-300"
+                className="relative shrink-0 md:scale-[0.76] lg:scale-[0.90] xl:scale-[0.88] 2xl:scale-100 origin-center transition-transform duration-300"
                 style={{ width: `${CANVAS}px`, height: `${CANVAS}px` }}
               >
                 {/* Orbit Rings, Spokes & Accent Dots */}
@@ -233,9 +233,13 @@ export function CapabilitiesOrbitalSection() {
                       {/* Circular Image Node */}
                       <button
                         type="button"
+                        onClick={() =>
+                          setActiveId((prev) => (prev === cap.id ? null : cap.id))
+                        }
                         onFocus={() => setActiveId(cap.id)}
                         onBlur={() => setActiveId(null)}
                         aria-label={cap.title}
+                        aria-pressed={isActive}
                         className={`relative w-[100px] h-[100px] rounded-full bg-white p-1 border-2 transition-all duration-300 cursor-pointer overflow-hidden ${
                           isActive
                             ? "border-[#0B6EFD] scale-105 shadow-[0_14px_34px_rgba(11,110,253,0.22)]"
@@ -302,9 +306,9 @@ export function CapabilitiesOrbitalSection() {
                 {CAPABILITIES.map((cap) => (
                   <article
                     key={cap.id}
-                    className="rounded-2xl border border-slate-200/90 bg-white p-5 flex items-center gap-4 shadow-[0_6px_20px_rgba(15,23,42,0.04)]"
+                    className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 flex items-center gap-3.5 sm:gap-4 shadow-[0_6px_20px_rgba(15,23,42,0.04)]"
                   >
-                    <div className="w-18 h-18 rounded-full border border-slate-200 p-1 shrink-0 overflow-hidden bg-white">
+                    <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full border border-slate-200 p-1 shrink-0 overflow-hidden bg-white">
                       <img
                         src={cap.image}
                         alt={cap.title}

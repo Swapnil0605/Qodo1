@@ -194,10 +194,10 @@ export function ManageEducationSection() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Rotating Two-Ring Orbit Centered Around Tall Sleek Mobile Mockup */}
+          {/* RIGHT COLUMN: Rotating Two-Ring Orbit Centered Around Sleek Mobile Mockup */}
           <div className="lg:col-span-7 flex items-center justify-center">
             <div
-              className="orbit-stage relative w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] lg:w-[580px] lg:h-[580px] flex items-center justify-center select-none [--outer-r:140px] sm:[--outer-r:222px] lg:[--outer-r:266px] [--inner-r:162px] lg:[--inner-r:192px]"
+              className="orbit-stage relative flex w-[272px] h-[272px] min-[375px]:w-[324px] min-[375px]:h-[324px] sm:w-[540px] sm:h-[540px] lg:w-[504px] lg:h-[504px] xl:w-[606px] xl:h-[606px] lg:scale-[0.92] xl:scale-100 origin-center items-center justify-center select-none [--outer-r:112px] min-[375px]:[--outer-r:134px] sm:[--outer-r:232px] lg:[--outer-r:216px] xl:[--outer-r:264px] [--inner-r:160px] lg:[--inner-r:154px] xl:[--inner-r:186px]"
             >
               {/* Soft Ambient Radial Glow */}
               <div
@@ -246,20 +246,20 @@ export function ManageEducationSection() {
                         type="button"
                         onClick={() => setSelectedId(feat.id)}
                         onMouseEnter={() => setSelectedId(feat.id)}
-                        className={`pointer-events-auto animate-orbit-outer-cw w-14 h-14 sm:w-[72px] sm:h-[72px] lg:w-[82px] lg:h-[82px] rounded-full flex flex-col items-center justify-center p-1.5 text-center transition-all cursor-pointer border ${active
+                        className={`pointer-events-auto animate-orbit-outer-cw w-[46px] h-[46px] min-[375px]:w-[54px] min-[375px]:h-[54px] sm:w-[68px] sm:h-[68px] lg:w-[66px] lg:h-[66px] xl:w-[78px] xl:h-[78px] rounded-full flex flex-col items-center justify-center p-1 sm:p-1.5 text-center transition-all cursor-pointer border ${active
                           ? "bg-white border-[#0B6EFD] shadow-[0_12px_30px_rgba(11,110,253,0.24)] scale-105"
                           : "bg-white/95 border-slate-200/90 shadow-[0_8px_22px_rgba(15,23,42,0.08)] hover:border-[#0B6EFD]/60"
                           }`}
                       >
                         <span
-                          className={`w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 rounded-lg flex items-center justify-center mb-0.5 sm:mb-1 ${active
+                          className={`w-4 h-4 min-[375px]:w-5 min-[375px]:h-5 sm:w-6 sm:h-6 lg:w-6 lg:h-6 xl:w-7 xl:h-7 rounded-lg flex items-center justify-center mb-0.5 sm:mb-1 ${active
                             ? "bg-[#0B6EFD] text-white"
                             : "bg-[#EBF3FF] text-[#0B6EFD]"
                             }`}
                         >
-                          <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                          <Icon className="w-2.5 h-2.5 min-[375px]:w-3 min-[375px]:h-3 sm:w-3.5 sm:h-3.5" />
                         </span>
-                        <span className="text-[7.5px] sm:text-[9px] lg:text-[9.5px] font-semibold text-slate-800 leading-[1.12] px-1">
+                        <span className="text-[6px] min-[375px]:text-[7px] sm:text-[8.5px] lg:text-[8.5px] xl:text-[9.5px] font-semibold text-slate-800 leading-[1.08] px-0.5 sm:px-1">
                           {feat.label}
                         </span>
                       </button>
@@ -281,7 +281,7 @@ export function ManageEducationSection() {
                       }}
                     >
                       <div
-                        className={`animate-orbit-ccw w-12 h-12 lg:w-14 lg:h-14 rounded-full ${role.bg} flex flex-col items-center justify-center shadow-[0_10px_24px_rgba(15,23,42,0.18)] border-2 border-white`}
+                        className={`animate-orbit-ccw w-11 h-11 lg:w-11 lg:h-11 xl:w-[52px] xl:h-[52px] rounded-full ${role.bg} flex flex-col items-center justify-center shadow-[0_10px_24px_rgba(15,23,42,0.18)] border-2 border-white`}
                       >
                         <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 mb-0.5" />
                         <span className="text-[8.5px] font-semibold leading-none">
@@ -294,36 +294,36 @@ export function ManageEducationSection() {
               </div>
 
               {/* CENTER MOBILE MOCKUP: Sleek Authentic Phone Proportions */}
-              <div className="relative z-20 w-[118px] h-[232px] sm:w-[132px] sm:h-[264px] lg:w-[146px] lg:h-[294px] rounded-[24px] sm:rounded-[28px] border-[4px] sm:border-[5px] border-slate-900 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.22)] overflow-hidden flex flex-col justify-between">
+              <div className="relative z-20 w-[70px] h-[136px] min-[375px]:w-[82px] min-[375px]:h-[158px] sm:w-[116px] sm:h-[230px] lg:w-[112px] lg:h-[220px] xl:w-[132px] xl:h-[262px] rounded-[16px] min-[375px]:rounded-[18px] sm:rounded-[24px] xl:rounded-[26px] border-[3px] sm:border-[5px] border-slate-900 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.22)] overflow-hidden flex flex-col justify-between">
                 {/* Top App Bar */}
-                <div className="bg-[#0B6EFD] px-2.5 sm:px-3 pt-2 pb-3 text-white">
-                  <div className="w-10 h-2.5 bg-slate-900/90 rounded-full mx-auto mb-2" />
+                <div className="bg-[#0B6EFD] px-2 sm:px-3 pt-1.5 sm:pt-2 pb-1.5 sm:pb-3 text-white">
+                  <div className="w-7 sm:w-10 h-1.5 sm:h-2.5 bg-slate-900/90 rounded-full mx-auto mb-1 sm:mb-2" />
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] sm:text-[11px] font-bold tracking-tight">
+                    <span className="text-[8.5px] sm:text-[11px] font-bold tracking-tight">
                       Qodo
                     </span>
-                    <span className="text-[8px] bg-white/20 px-1.5 py-0.5 rounded-full font-medium">
+                    <span className="text-[6.5px] sm:text-[8px] bg-white/20 px-1 sm:px-1.5 py-0.5 rounded-full font-medium">
                       Live
                     </span>
                   </div>
-                  <div className="text-[8.5px] sm:text-[9px] text-blue-100 mt-1 truncate">
+                  <div className="text-[7px] sm:text-[9px] text-blue-100 mt-0.5 sm:mt-1 truncate">
                     {activeFeature.metric}
                   </div>
                 </div>
 
                 {/* Middle Dynamic Screen Content */}
-                <div className="flex-1 p-2 sm:p-2.5 space-y-2 bg-slate-50 flex flex-col justify-between">
-                  <div className="p-2 rounded-xl bg-white border border-blue-200/90 shadow-sm space-y-1">
-                    <div className="text-[9px] sm:text-[9.5px] font-bold text-[#0B6EFD] leading-tight">
+                <div className="flex-1 p-1.5 sm:p-2.5 space-y-1 sm:space-y-2 bg-slate-50 flex flex-col justify-between">
+                  <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white border border-blue-200/90 shadow-sm space-y-0.5 sm:space-y-1">
+                    <div className="text-[7.5px] sm:text-[9.5px] font-bold text-[#0B6EFD] leading-tight truncate">
                       {activeFeature.label}
                     </div>
-                    <p className="text-[8px] sm:text-[8.5px] text-slate-600 leading-snug line-clamp-3">
+                    <p className="text-[6.5px] sm:text-[8.5px] text-slate-600 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-3">
                       {activeFeature.shortDesc}
                     </p>
                   </div>
 
-                  {/* Quick Module Grid */}
-                  <div className="grid grid-cols-3 gap-1">
+                  {/* Quick Module Grid (shown sm+ where phone has taller vertical budget) */}
+                  <div className="hidden sm:grid grid-cols-3 gap-1">
                     {OUTER_FEATURES.map((item) => {
                       const Icon = item.icon;
                       const isCurrent = item.id === selectedId;

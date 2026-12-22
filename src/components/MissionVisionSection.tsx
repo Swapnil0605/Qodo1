@@ -48,13 +48,13 @@ export function MissionVisionSection() {
 
           {/* Mission Banner (enters FIRST from the RIGHT) */}
           <div
-            className={`w-full lg:w-[66%] xl:w-[64%] pl-6 sm:pl-12 lg:pl-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+            className={`w-full lg:flex-1 lg:min-w-0 xl:flex-none xl:w-[64%] pl-6 sm:pl-12 lg:pl-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
               visible ? "translate-x-0 opacity-100" : "translate-x-28 opacity-0"
             }`}
           >
-            <div className="relative flex flex-col sm:flex-row items-center gap-6 bg-white border border-r-0 border-[#D6E6FF] rounded-l-[48px] sm:rounded-l-full shadow-[0_14px_38px_rgba(11,110,253,0.08)] p-5 sm:p-4 sm:pr-12 lg:pr-24">
+            <div className="relative flex flex-col sm:flex-row items-center gap-5 sm:gap-6 bg-white border border-r-0 border-[#D6E6FF] rounded-l-[40px] sm:rounded-l-full shadow-[0_14px_38px_rgba(11,110,253,0.08)] p-5 sm:p-4 sm:pr-12 lg:pr-24">
               {/* Circular Mission Illustration */}
-              <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white border-4 border-[#0B6EFD]/25 shadow-[0_10px_28px_rgba(11,110,253,0.14)] overflow-hidden shrink-0">
+              <div className="w-28 h-28 sm:w-40 sm:h-40 xl:w-44 xl:h-44 rounded-full bg-white border-4 border-[#0B6EFD]/25 shadow-[0_10px_28px_rgba(11,110,253,0.14)] overflow-hidden shrink-0">
                 <img
                   src="/media/images/mission.png"
                   alt="Qodo Mission Illustration"
@@ -78,11 +78,11 @@ export function MissionVisionSection() {
         {/* ROW 2: Vision Pill sliding in SECOND from LEFT */}
         <div className="flex justify-start">
           <div
-            className={`w-full lg:w-[66%] xl:w-[64%] pr-6 sm:pr-12 lg:pr-0 transition-all duration-700 delay-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+            className={`w-full lg:w-[74%] xl:w-[64%] pr-6 sm:pr-12 lg:pr-0 transition-all duration-700 delay-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
               visible ? "translate-x-0 opacity-100" : "-translate-x-28 opacity-0"
             }`}
           >
-            <div className="relative flex flex-col-reverse sm:flex-row items-center justify-end gap-6 bg-white border border-l-0 border-[#D6E6FF] rounded-r-[48px] sm:rounded-r-full shadow-[0_14px_38px_rgba(11,110,253,0.08)] p-5 sm:p-4 sm:pl-12 lg:pl-24">
+            <div className="relative flex flex-col-reverse sm:flex-row items-center justify-end gap-5 sm:gap-6 bg-white border border-l-0 border-[#D6E6FF] rounded-r-[40px] sm:rounded-r-full shadow-[0_14px_38px_rgba(11,110,253,0.08)] p-5 sm:p-4 sm:pl-12 lg:pl-24">
               {/* Vision Text */}
               <div className="space-y-2 text-center sm:text-right py-2">
                 <h3 className="text-2xl font-extrabold text-[#0F172A]">
@@ -94,7 +94,7 @@ export function MissionVisionSection() {
               </div>
 
               {/* Circular Vision Illustration */}
-              <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white border-4 border-[#FBBF24]/60 shadow-[0_10px_28px_rgba(251,191,36,0.18)] overflow-hidden shrink-0">
+              <div className="w-28 h-28 sm:w-40 sm:h-40 xl:w-44 xl:h-44 rounded-full bg-white border-4 border-[#FBBF24]/60 shadow-[0_10px_28px_rgba(251,191,36,0.18)] overflow-hidden shrink-0">
                 <img
                   src="/media/images/vision.png"
                   alt="Qodo Vision Illustration"

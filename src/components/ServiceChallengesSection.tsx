@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
 export interface ChallengeCardItem {
   title: string;
@@ -62,6 +62,8 @@ export function ServiceChallengesSection({
   intro,
   problems,
 }: ServiceChallengesSectionProps) {
+  const [paused, setPaused] = useState(false);
+
   return (
     <section className="py-14 lg:py-20 bg-[#F8FAFC] border-b border-slate-100 overflow-hidden">
       <div className="w-full pl-6 sm:pl-12 lg:pl-24 pr-6 sm:pr-12 lg:pr-0">
@@ -86,7 +88,10 @@ export function ServiceChallengesSection({
           <div className="lg:col-span-7">
             <div
               data-gsap-skip="true"
-              className="challenges-marquee-wrapper relative bg-[#0B6EFD] rounded-3xl lg:rounded-r-none lg:rounded-l-[48px] py-8 sm:py-10 pl-5 sm:pl-8 overflow-hidden shadow-[0_20px_50px_rgba(11,110,253,0.18)]"
+              onClick={() => setPaused((prev) => !prev)}
+              role="region"
+              aria-label="Operational challenges carousel"
+              className="challenges-marquee-wrapper relative bg-[#0B6EFD] rounded-3xl lg:rounded-r-none lg:rounded-l-[48px] py-8 sm:py-10 pl-4 sm:pl-8 overflow-hidden shadow-[0_20px_50px_rgba(11,110,253,0.18)] cursor-pointer"
             >
               {/* Soft right-edge atmospheric blend */}
               <div
@@ -94,7 +99,10 @@ export function ServiceChallengesSection({
                 className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-[#0B6EFD] to-transparent"
               />
 
-              <div className="flex w-max animate-challenges-marquee">
+              <div
+                className="flex w-max animate-challenges-marquee"
+                style={paused ? { animationPlayState: "paused" } : undefined}
+              >
                 <ChallengeTrack problems={problems} />
                 <ChallengeTrack problems={problems} hidden />
               </div>

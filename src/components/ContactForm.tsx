@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Send, AlertCircle } from "lucide-react";
+
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/commercial@qirotec.com";
 
 const INSTITUTION_TYPES = [
   "Preschool / Daycare",
@@ -12,6 +14,8 @@ const INSTITUTION_TYPES = [
 
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -29,6 +33,39 @@ export function ContactForm() {
     }
   }, []);
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setErrorMsg(null);
+
+    try {
+      const payload = new FormData(e.currentTarget);
+      payload.set("institution_type", formData.institutionType);
+
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: payload,
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (response.ok && result?.success !== "false") {
+        setSubmitted(true);
+      } else {
+        setErrorMsg(
+          result?.message || "Something went wrong. Please try again."
+        );
+      }
+    } catch {
+      setErrorMsg("Network error. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   if (submitted) {
     return (
       <div className="rounded-3xl border border-emerald-200 bg-emerald-50/70 p-8 sm:p-12 text-center space-y-4">
@@ -45,6 +82,7 @@ export function ContactForm() {
             type="button"
             onClick={() => {
               setSubmitted(false);
+              setErrorMsg(null);
               setFormData({
                 fullName: "",
                 email: "",
@@ -65,12 +103,15 @@ export function ContactForm() {
 
   return (
     <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSubmitted(true);
-      }}
+      onSubmit={handleSubmit}
       className="rounded-3xl border border-[#D6E6FF] bg-white p-6 sm:p-9 shadow-[0_18px_48px_rgba(11,110,253,0.08)] space-y-5"
     >
+      {/* FormSubmit configuration fields */}
+      <input type="hidden" name="institution_type" value={formData.institutionType} />
+      <input type="hidden" name="_subject" value="New Qodo Website Enquiry" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+
       <div className="space-y-1 pb-2 border-b border-slate-100">
         <h2 className="text-2xl font-bold text-[#0F172A]">Send an Enquiry</h2>
         <p className="text-sm text-slate-500">
@@ -88,6 +129,7 @@ export function ContactForm() {
           </label>
           <input
             id="fullName"
+            name="name"
             type="text"
             required
             placeholder="Your full name"
@@ -106,6 +148,7 @@ export function ContactForm() {
           </label>
           <input
             id="email"
+            name="email"
             type="email"
             required
             placeholder="you@institution.edu"
@@ -126,6 +169,7 @@ export function ContactForm() {
           </label>
           <input
             id="phone"
+            name="phone"
             type="tel"
             placeholder="+91 98XXXXXXXX"
             value={formData.phone}
@@ -143,6 +187,7 @@ export function ContactForm() {
           </label>
           <input
             id="institutionName"
+            name="institution_name"
             type="text"
             placeholder="Preschool, School or College name"
             value={formData.institutionName}
@@ -158,7 +203,7 @@ export function ContactForm() {
         <span className="block text-xs font-semibold text-slate-700">
           Institution Type *
         </span>
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {INSTITUTION_TYPES.map((type) => {
             const active = formData.institutionType === type;
             return (
@@ -188,6 +233,7 @@ export function ContactForm() {
         </label>
         <textarea
           id="message"
+          name="message"
           rows={4}
           required
           placeholder="Tell us about your campus and what you'd like to manage..."
@@ -197,12 +243,23 @@ export function ContactForm() {
         />
       </div>
 
+      {errorMsg && (
+        <div
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 flex items-center gap-2.5 text-xs sm:text-sm text-rose-700"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+
       <div className="pt-1">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0B6EFD] hover:bg-[#0856CC] text-white text-sm font-semibold shadow-[0_10px_24px_rgba(11,110,253,0.22)] transition-all cursor-pointer"
+          disabled={submitting}
+          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0B6EFD] hover:bg-[#0856CC] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold shadow-[0_10px_24px_rgba(11,110,253,0.22)] transition-all cursor-pointer"
         >
-          <span>Send Enquiry</span>
+          <span>{submitting ? "Sending..." : "Send Enquiry"}</span>
           <Send className="w-4 h-4" />
         </button>
       </div>
