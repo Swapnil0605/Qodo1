@@ -105,7 +105,6 @@ export default function PrivacyPolicyPage() {
       subtitle="Clear commitments on how Qodo protects website enquiries, institutional workspaces and student or parent records."
       lastUpdated="December 2026"
       sections={PRIVACY_SECTIONS}
-      alternateLink={{ label: "Terms of Service", href: "/terms" }}
     />
   );
 }

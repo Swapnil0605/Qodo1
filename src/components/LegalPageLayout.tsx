@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin, Phone, Clock, ShieldCheck, FileText } from "lucide-react";
+import { ArrowRight, ShieldCheck, FileText } from "lucide-react";
 import { COMPANY } from "@/data/qodo";
 import { VideoCtaBanner } from "@/components/VideoCtaBanner";
 
@@ -18,10 +18,6 @@ interface LegalPageLayoutProps {
   subtitle: string;
   lastUpdated: string;
   sections: LegalSection[];
-  alternateLink: {
-    label: string;
-    href: string;
-  };
 }
 
 export function LegalPageLayout({
@@ -31,7 +27,6 @@ export function LegalPageLayout({
   subtitle,
   lastUpdated,
   sections,
-  alternateLink,
 }: LegalPageLayoutProps) {
   const BadgeIcon = badgeIcon === "privacy" ? ShieldCheck : FileText;
 
@@ -103,7 +98,7 @@ export function LegalPageLayout({
       <section className="py-12 lg:py-16 bg-white">
         <div className="w-full px-6 sm:px-12 lg:px-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left Sidebar: Quick Navigation + Support Info */}
+            {/* Left Sidebar: Quick Navigation + Legal Illustration */}
             <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
               <div className="rounded-2xl border border-[#D6E6FF] bg-[#F5F9FF]/75 p-5 sm:p-6 space-y-4">
                 <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#0B6EFD]">
@@ -125,59 +120,12 @@ export function LegalPageLayout({
                 </nav>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4 shadow-[0_6px_22px_rgba(15,23,42,0.03)]">
-                <h2 className="text-sm font-bold text-[#0F172A]">
-                  Legal &amp; Support Contact
-                </h2>
-
-                <div className="space-y-2.5 text-xs sm:text-sm text-slate-600">
-                  <div className="flex items-center gap-2.5">
-                    <Mail className="w-4 h-4 text-[#0B6EFD] shrink-0" />
-                    <a
-                      href={`mailto:${COMPANY.email}`}
-                      className="font-semibold text-[#0F172A] hover:text-[#0B6EFD] transition-colors"
-                    >
-                      {COMPANY.email}
-                    </a>
-                  </div>
-
-                  <div className="flex items-start gap-2.5">
-                    <Phone className="w-4 h-4 text-[#0B6EFD] shrink-0 mt-0.5" />
-                    <div className="space-y-0.5">
-                      {COMPANY.phones.map((phone) => (
-                        <a
-                          key={phone}
-                          href={`tel:${phone.replace(/\s+/g, "")}`}
-                          className="block hover:text-[#0B6EFD] transition-colors"
-                        >
-                          {phone}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    <Clock className="w-4 h-4 text-[#FBBF24] shrink-0" />
-                    <span>{COMPANY.hours}</span>
-                  </div>
-
-                  <div className="flex items-start gap-2.5 pt-1">
-                    <MapPin className="w-4 h-4 text-[#0B6EFD] shrink-0 mt-0.5" />
-                    <span className="text-xs leading-relaxed">
-                      {COMPANY.address.full}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <Link
-                    href={alternateLink.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B6EFD] hover:underline"
-                  >
-                    <span>Read {alternateLink.label}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
+              <div className="rounded-2xl border border-[#D6E6FF] bg-white p-5 sm:p-6 shadow-[0_6px_22px_rgba(15,23,42,0.03)] flex items-center justify-center">
+                <img
+                  src="/media/images/PP%26TS.png"
+                  alt="Qodo Team Reviewing Platform Policies"
+                  className="w-full max-w-[280px] lg:max-w-full h-auto object-contain"
+                />
               </div>
             </aside>
 

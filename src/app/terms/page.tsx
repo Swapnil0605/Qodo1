@@ -103,7 +103,6 @@ export default function TermsPage() {
       subtitle={`Service guidelines, workspace responsibilities and support commitments for institutions using Qodo by ${COMPANY.parentCompany}.`}
       lastUpdated="December 2026"
       sections={TERMS_SECTIONS}
-      alternateLink={{ label: "Privacy Policy", href: "/privacy-policy" }}
     />
   );
 }
